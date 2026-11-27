@@ -1,0 +1,76 @@
+{
+  "indicadores": [
+    {
+      "title": "Petróleo & Energia",
+      "items": [
+        { "name": "Brent (USD/barril)", "value": null, "variation": "a confirmar", "direction": "pending", "source": "Sem fechamento datado localizado após 18/11 (US$91,95, ICE) até o fechamento desta edição" },
+        { "name": "WTI (USD/barril)", "value": null, "variation": "a confirmar", "direction": "pending", "source": "Sem fechamento datado localizado após 18/11 (US$82,31, Nymex) até o fechamento desta edição" }
+      ]
+    },
+    {
+      "title": "Moedas",
+      "items": [
+        { "name": "USD/BRL", "value": "R$ 5,7464", "variation": "-1,25% (quinta, 26/11); 4ª queda seguida, menor fechamento desde 13/nov; vinha de pico de R$5,9323 em 19/nov", "direction": "down", "source": "CNN Brasil/Imirante (26/11)" },
+        { "name": "EUR/BRL", "value": null, "variation": "a confirmar", "direction": "pending", "source": "Sem EUR/USD datado localizado nesta edição" },
+        { "name": "DXY (Dollar Index)", "value": null, "variation": "a confirmar", "direction": "pending", "source": "Sem leitura datada localizada nesta edição" },
+        { "name": "Bitcoin (USD)", "value": null, "variation": "a confirmar", "direction": "pending", "source": "Sem cotação datada localizada nesta edição" }
+      ]
+    },
+    {
+      "title": "Bolsas",
+      "items": [
+        { "name": "Ibovespa", "value": "176.799,84 pts", "variation": "+6,07% na quinta (26/11); maior alta diária desde o 1º turno das eleições de 2026, com indicação de Trabuco à Fazenda", "direction": "up", "source": "Suno/CNN Brasil (26/11)" },
+        { "name": "S&P 500", "value": null, "variation": "a confirmar", "direction": "pending", "source": "Mercados dos EUA fechados na quinta (26/11, Ação de Graças); sem fechamento datado desta semana" },
+        { "name": "Nasdaq Composite", "value": null, "variation": "a confirmar", "direction": "pending", "source": "Idem — sem fechamento datado desta semana" },
+        { "name": "Dow Jones", "value": null, "variation": "a confirmar", "direction": "pending", "source": "Idem — sem fechamento datado desta semana" }
+      ]
+    },
+    {
+      "title": "Juros & Inflação",
+      "items": [
+        { "name": "Selic", "value": "13,75% a.a.", "variation": "mantida desde a reunião de 03-04/nov, que encerrou o ciclo de cortes; próxima decisão do Copom em 08-09/12/2026", "direction": "neutral", "source": "Banco Central do Brasil" },
+        { "name": "Fed Funds", "value": "3,75% – 4,00%", "variation": "mantida desde 28/out; CME FedWatch projeta 80-85% de chance de ALTA (não corte) em 09-10/12/2026", "direction": "neutral", "source": "Federal Reserve/CME FedWatch" },
+        { "name": "IPCA-15 (novembro)", "value": "4,64% (12 meses)", "variation": "desacelera nos 12 meses; variação mensal não localizada até o fechamento desta edição", "direction": "down", "source": "Money Times (26/11)" },
+        { "name": "Focus — IPCA 2026", "value": "5,15%", "variation": "sobe de 5,11% para 5,15%; Selic 2026 mantida projetada em 13,75%", "direction": "up", "source": "Boletim Focus, Banco Central (23/11), via Exame" }
+      ]
+    },
+    {
+      "title": "Preço na Bomba (ANP)",
+      "items": [
+        { "name": "Gasolina C (média Brasil)", "value": "R$ 6,47/L", "variation": "-0,15% (ref. 15-21/nov, ante R$6,48 da semana 08-14/nov)", "direction": "down", "source": "ANP (ref. 15-21/nov)" },
+        { "name": "Etanol Hidratado (média Brasil)", "value": "R$ 4,29/L", "variation": "-2,72% (ref. 15-21/nov, ante R$4,41); relação etanol/gasolina em 66,3%", "direction": "down", "source": "ANP (ref. 15-21/nov)" },
+        { "name": "Diesel S-10 (média Brasil)", "value": "R$ 7,26/L", "variation": "-0,14% (ref. 15-21/nov, ante R$7,27 da semana 08-14/nov)", "direction": "down", "source": "ANP (ref. 15-21/nov)" },
+        { "name": "Diesel comum (S-500)", "value": null, "variation": "a confirmar", "direction": "pending", "source": "Não localizado em fonte oficial datada até o fechamento desta edição" },
+        { "name": "GLP P-13 (média Brasil)", "value": null, "variation": "a confirmar", "direction": "pending", "source": "Sem síntese nacional datada; em Fortaleza, 5ª alta semanal seguida a R$112,42 (ref. 08-14/nov)" }
+      ]
+    },
+    {
+      "title": "Usina (CEPEA/ESALQ)",
+      "items": [
+        { "name": "Etanol Hidratado SP", "value": "R$ 2,8799/L", "variation": "+2,36% (semana 02-06/nov) — dado mais recente localizado, sem indicador publicado nas semanas seguintes", "direction": "up", "source": "CEPEA/ESALQ (semana 02-06/nov — desatualizado, confirmar)" },
+        { "name": "Etanol Anidro SP", "value": "R$ 3,5831/L", "variation": "+5,39% (semana 02-06/nov) — mesma ressalva de atualização", "direction": "up", "source": "CEPEA/ESALQ (semana 02-06/nov — desatualizado, confirmar)" }
+      ]
+    },
+    {
+      "title": "Defasagem Petrobras (Abicom)",
+      "items": [
+        { "name": "Diesel", "value": null, "variation": "a confirmar", "direction": "pending", "source": "Abicom não publicou percentual datado desta semana; relatos de meados de novembro apontavam defasagem próxima de 99% — ver matéria \"Mercado de Combustíveis\"" },
+        { "name": "Gasolina", "value": null, "variation": "a confirmar", "direction": "pending", "source": "Abicom não publicou percentual datado desta semana até o fechamento desta edição" }
+      ]
+    }
+  ],
+  "manchetes": [
+    "Lula escolhe Luiz Carlos Trabuco para a Fazenda a partir de 2027, e mercado dispara: Ibovespa sobe 6,07% e dólar cai a R$5,7464 na quinta (26/11)",
+    "Câmara aprova PLP 299/2026 por 353 votos a 128 e retira R$10,5 bilhões do subsídio ao diesel da meta fiscal; texto vai à sanção",
+    "Subvenção de R$2,12 por litro ao diesel rodoviário vence nesta quinta (26/11) sem confirmação de nova prorrogação até o fechamento desta edição",
+    "Senacon notifica despacho no Diário Oficial de 16/11 com multa a dez postos por aumento de preço sem justa causa",
+    "Emplacamentos de elétricos e híbridos somam 495 mil unidades no acumulado de 2026 (+125,8%), após recorde de 61.860 eletrificados em outubro"
+  ],
+  "mercado": { "carryover": true, "headline": "Subsídio de R$2,12 ao diesel vence sem renovação confirmada, e Abicom já aponta defasagem perto de 100% nas refinarias" },
+  "politica": { "carryover": true, "headline": "Câmara aprova ajuste fiscal com 353 votos a 128 e garante R$10,5 bilhões de espaço para o subsídio ao diesel fora da meta de 2026" },
+  "economiaBrasil": { "carryover": true, "headline": "Durigan cede a Fazenda a Trabuco a partir de 2027, e mercado comemora com Ibovespa em alta de 6% e dólar no menor nível em duas semanas" },
+  "economiaInternacional": { "carryover": false, "headline": "Fed mantém juros em 3,75%-4,00%, mas mercado já prevê alta em dezembro; petróleo recua para perto de US$92 em meados de novembro" },
+  "varejo": { "carryover": true, "headline": "Senacon multa dez postos por despacho publicado em 16/11, e Operação Carga Pesada completa mais de um mês sem balanço consolidado" },
+  "automotivo": { "carryover": false, "headline": "Elétricos e híbridos somam 495 mil emplacamentos no acumulado de 2026, alta de 125,8%, após outubro recorde de 61.860 unidades" },
+  "fontes": "CNN Brasil, Suno Notícias, Imirante, Brasil Inovador, O Reporter, São Joaquim Online, Money Times, Metrópoles, SpaceMoney, BPMoney — indicação de Luiz Carlos Trabuco à Fazenda e reação de mercado (26/11); Câmara dos Deputados/Atlas Público, SINASEFE, NTVB, Mixvale, Poder Nacional — aprovação do PLP 299/2026 (23-24/11); Mercado Consumo/IPTL (Edenred Ticket Log), Novacana, Garagem360, Agência Infra — subvenção ao diesel e Portaria MF nº 3.181; CNN Brasil, Jornal do Comércio, Canal Rural, Metrópoles, Times Brasil — Abicom, defasagem do diesel; ANP, Terra Brasil Notícias, O Povo — síntese semanal de preços e GLP em Fortaleza; CEPEA/ESALQ, Brasil Agro — etanol produtor SP; Banco Central do Brasil, Federal Reserve, CME FedWatch, Exame — Selic, Fed Funds e Boletim Focus; Money Times — IPCA-15 de novembro; Ministério da Justiça/Senacon, Atlas Público — Operação Carga Pesada; CNC/Mercado Consumo — projeção da Black Friday 2026; Fenabrave, Webmotors — emplacamentos de elétricos e híbridos."
+}

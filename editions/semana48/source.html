@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Posto em Dia | Edição 48 — Lumen Posto Club</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; background: #f5f0e3; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    color: #111;
+    background: #f5f0e3;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .paper {
+    max-width: 660px;
+    margin: 0 auto;
+    background: #ffffff;
+    box-shadow: 0 0 0 1px #e1d7b8;
+    padding-bottom: 24px;
+  }
+
+  /* ============ MASTHEAD ============ */
+  .masthead {
+    border-bottom: 3px double #003459;
+    padding: 22px 20px 14px;
+    text-align: center;
+    background: #ffffff;
+  }
+  .masthead .top-rule {
+    border-top: 6px solid #003459;
+    margin: -22px -20px 16px;
+  }
+  .masthead h1 {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 50px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    line-height: 1;
+    color: #111;
+  }
+  .masthead .subtitle {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: #555;
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+  }
+  .masthead .meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid #d0d0d0;
+    font-size: 10px;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+  .masthead .meta .edicao { color: #003459; font-weight: 800; }
+
+  /* ============ SECTION HEADER ============ */
+  .section-header {
+    font-family: Georgia, serif;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: #003459;
+    padding: 0 20px;
+    margin: 28px 0 14px;
+    border-top: 2px solid #003459;
+    padding-top: 10px;
+  }
+  .section-header::after {
+    content: "";
+    display: block;
+    border-top: 1px solid #d0d0d0;
+    margin: 8px -20px 0;
+  }
+
+  /* ============ INDICADORES FINANCEIROS (TABLOIDE DE COTAÇÕES) ============ */
+  .indic-wrap { padding: 0 20px; }
+  .indic-block {
+    margin-bottom: 14px;
+    border: 1px solid #d8d8d8;
+    background: #fbfbf7;
+  }
+  .indic-block-title {
+    font-family: Georgia, serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #fff;
+    background: #003459;
+    padding: 6px 10px;
+    font-weight: 700;
+  }
+  .indic-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .indic {
+    padding: 9px 12px;
+    border-bottom: 1px solid #ecece4;
+    border-right: 1px solid #ecece4;
+  }
+  .indic:nth-child(2n) { border-right: none; }
+  .indic-full {
+    grid-column: span 2;
+    border-right: none;
+  }
+  .indic-name {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #555;
+    margin-bottom: 3px;
+    font-weight: 600;
+  }
+  .indic-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .indic-value {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: 800;
+    color: #111;
+  }
+  .indic-var {
+    font-family: Georgia, serif;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .indic-var.up { color: #c0392b; }
+  .indic-var.up::before { content: "▲ "; color: #c0392b; }
+  .indic-var.down { color: #1e8449; }
+  .indic-var.down::before { content: "▼ "; color: #1e8449; }
+  .indic-var.neutral { font-style: italic; color: #777; }
+  .indic-var.pending { font-style: italic; color: #777; }
+  .indic-source {
+    font-size: 9px;
+    color: #888;
+    margin-top: 2px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* ============ MANCHETES (5) ============ */
+  .manchetes-wrap { padding: 0 20px; }
+  .manchete {
+    padding: 20px 0;
+    border-top: 1px solid #e6e6e6;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .manchete:first-child { border-top: none; padding-top: 6px; }
+  .manchete-num {
+    font-family: Georgia, serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: #003459;
+    line-height: 0.85;
+    min-width: 46px;
+    text-align: center;
+    margin-top: -2px;
+  }
+  .manchete-body { flex: 1; }
+  .manchete-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 21px;
+    font-weight: 700;
+    color: #111;
+    line-height: 1.22;
+    margin-bottom: 8px;
+  }
+  .manchete-summary {
+    font-size: 15px;
+    line-height: 1.55;
+    color: #333;
+  }
+
+  /* ============ ARTIGOS LONGOS ============ */
+  .article {
+    padding: 0 20px;
+    margin-bottom: 6px;
+  }
+  .article-headline {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: #111;
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+  .article-deck {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 16px;
+    color: #555;
+    line-height: 1.45;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e6e6e6;
+  }
+  .article-body p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #1a1a1a;
+    margin-bottom: 12px;
+  }
+  .article-body p:first-of-type::first-letter {
+    font-family: Georgia, serif;
+    font-size: 56px;
+    font-weight: 900;
+    float: left;
+    line-height: 0.9;
+    padding: 4px 8px 0 0;
+    color: #003459;
+  }
+  .article-body strong { color: #003459; }
+
+  /* ============ VERIMO (RODAPÉ) ============ */
+  .verimo {
+    margin: 32px 20px 0;
+    border: 2px solid #003459;
+    padding: 22px;
+    background: #fbfbf7;
+  }
+  .verimo-kicker {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #003459;
+    margin-bottom: 8px;
+    font-weight: 800;
+  }
+  .verimo-title {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: #111;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .verimo p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #333;
+    margin-bottom: 8px;
+  }
+  .verimo p strong { color: #003459; }
+  .verimo .ramos {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.6;
+  }
+  .verimo .savings {
+    display: block;
+    margin: 14px 0 6px;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: #003459;
+  }
+  .verimo .cta {
+    display: block;
+    background: #003459;
+    color: #fff !important;
+    text-align: center;
+    padding: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    font-size: 16px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 14px;
+  }
+
+  /* ============ BLOCO LUMEN POSTO CLUB ============ */
+  .cta-club {
+    margin: 32px 20px 0;
+    background: #003459;
+    padding: 30px 24px;
+    color: #fff;
+    text-align: center;
+  }
+  .cta-club .kicker {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #C9A84C;
+    margin-bottom: 12px;
+    font-weight: 800;
+  }
+  .cta-club .title {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.22;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .cta-club .sub {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #cfd6dd;
+    margin-bottom: 22px;
+  }
+  .cta-club .links {
+    border-top: 1px solid #1d4467;
+    padding-top: 18px;
+  }
+  .cta-club .link-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 15px;
+    color: #fff;
+    margin: 8px 0;
+    line-height: 1.4;
+  }
+  .cta-club .link-row .lbl {
+    font-family: Georgia, serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #C9A84C;
+    font-weight: 800;
+  }
+  .cta-club .link-row .val {
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  /* ============ COLOFON ============ */
+  .colofon {
+    text-align: center;
+    padding: 30px 20px 12px;
+    border-top: 2px solid #003459;
+    margin-top: 30px;
+  }
+  .colofon .brand {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-weight: 800;
+    color: #111;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .colofon .tagline {
+    font-style: italic;
+    font-size: 12px;
+    color: #555;
+    margin-top: 6px;
+    font-family: Georgia, serif;
+  }
+  .colofon .fontes {
+    font-size: 11px;
+    color: #666;
+    margin-top: 14px;
+    line-height: 1.5;
+    padding-top: 12px;
+    border-top: 1px solid #d0d0d0;
+  }
+  .colofon .fontes strong {
+    color: #003459;
+    text-transform: uppercase;
+    font-style: normal;
+    letter-spacing: 1.5px;
+    font-size: 10px;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* ============ CARRYOVER BADGE + ANÁLISE DO EDITOR ============ */
+  .carryover-badge {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #888;
+    border-left: 3px solid #C9A84C;
+    padding-left: 8px;
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+  .article-opiniao {
+    margin-top: 20px;
+    padding: 14px 16px;
+    background: #f5f0e3;
+    border-left: 4px solid #003459;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .opiniao-label {
+    font-family: Georgia, serif;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: #003459;
+    font-weight: 800;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .article-opiniao p {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #333;
+    margin: 0;
+  }
+
+  /* ============ PDF PAGE BREAKS (evitar quebra no meio de blocos) ============ */
+  /* Truque-chave: overflow:hidden cria novo block-formatting-context, forçando o */
+  /* Chromium a respeitar break-inside (sem isso, ele ignora quando há grid/flex). */
+
+  .indic-block {
+    break-inside: avoid; page-break-inside: avoid;
+    overflow: hidden;
+  }
+  .indic-grid  { break-inside: avoid; page-break-inside: avoid; }
+  .indic       { break-inside: avoid; page-break-inside: avoid; }
+
+  /* Section header não fica órfão no fim de página */
+  .section-header { break-after: avoid; page-break-after: avoid; break-inside: avoid; page-break-inside: avoid; }
+
+  /* Cada manchete (1-5) fica unida */
+  .manchete {
+    break-inside: avoid; page-break-inside: avoid;
+    overflow: hidden;
+  }
+
+  /* Cada matéria longa começa em página própria (são >400mm, não cabem juntas) */
+  .article {
+    page-break-before: always; break-before: page;
+    break-inside: auto; /* parágrafos quebram dentro, mas headline+deck protegidos abaixo */
+  }
+  .article:first-of-type { page-break-before: auto; break-before: auto; }
+
+  /* Headline + deck precisam ficar juntos com o início do corpo */
+  .article-headline {
+    break-inside: avoid; page-break-inside: avoid;
+    break-after: avoid; page-break-after: avoid;
+  }
+  .article-deck {
+    break-inside: avoid; page-break-inside: avoid;
+    break-after: avoid; page-break-after: avoid;
+  }
+  .article-body p {
+    break-inside: avoid; page-break-inside: avoid;
+    orphans: 3; widows: 3;
+  }
+
+  /* Bloco Verimo (rodapé editorial) em página própria */
+  .verimo {
+    page-break-before: always; break-before: page;
+    break-inside: avoid; page-break-inside: avoid;
+    overflow: hidden;
+  }
+
+  /* Colofon (lista de fontes) em página própria */
+  .colofon {
+    page-break-before: always; break-before: page;
+    break-inside: avoid; page-break-inside: avoid;
+    overflow: hidden;
+  }
+</style>
+</head>
+<body>
+
+<div class="paper">
+
+  <!-- MASTHEAD -->
+  <div class="masthead">
+    <div class="top-rule"></div>
+    <h1>Posto em Dia</h1>
+    <div class="subtitle">O Semanário do Revendedor de Combustíveis</div>
+    <div class="meta">
+      <span class="edicao">Edição 48</span>
+      <span>22 a 27 / Nov / 2026</span>
+    </div>
+  </div>
+
+  <!-- INDICADORES FINANCEIROS -->
+  <div class="section-header">Indicadores Financeiros</div>
+  <div class="indic-wrap">
+    <div class="indic-block">
+      <div class="indic-block-title">Petróleo &amp; Energia</div>
+      <div class="indic-grid">
+        <div class="indic">
+          <div class="indic-name">Brent (USD/barril)</div>
+          <div class="indic-row">
+            <div class="indic-var pending">a confirmar</div>
+          </div>
+          <div class="indic-source">Sem fechamento datado localizado após 18/11 (US$91,95, ICE) até o fechamento desta edição</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">WTI (USD/barril)</div>
+          <div class="indic-row">
+            <div class="indic-var pending">a confirmar</div>
+          </div>
+          <div class="indic-source">Sem fechamento datado localizado após 18/11 (US$82,31, Nymex) até o fechamento desta edição</div>
+        </div>
+      </div>
+    </div>
+    <div class="indic-block">
+      <div class="indic-block-title">Moedas</div>
+      <div class="indic-grid">
+        <div class="indic">
+          <div class="indic-name">USD/BRL</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 5,7464</div>
+            <div class="indic-var down">-1,25% (quinta, 26/nov); 4ª queda seguida, menor fechamento desde 13/nov; vinha de pico de R$5,9323 em 19/nov</div>
+          </div>
+          <div class="indic-source">CNN Brasil/Imirante (26/nov)</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">EUR/BRL</div>
+          <div class="indic-row">
+            <div class="indic-var pending">a confirmar</div>
+          </div>
+          <div class="indic-source">Sem EUR/USD datado localizado até o fechamento desta edição</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">DXY (Dollar Index)</div>
+          <div class="indic-row">
+            <div class="indic-var pending">a confirmar</div>
+          </div>
+          <div class="indic-source">Sem leitura datada localizada até o fechamento desta edição</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Bitcoin (USD)</div>
+          <div class="indic-row">
+            <div class="indic-var pending">a confirmar</div>
+          </div>
+          <div class="indic-source">Sem cotação datada localizada até o fechamento desta edição</div>
+        </div>
+      </div>
+    </div>
+    <div class="indic-block">
+      <div class="indic-block-title">Bolsas</div>
+      <div class="indic-grid">
+        <div class="indic">
+          <div class="indic-name">Ibovespa</div>
+          <div class="indic-row">
+            <div class="indic-value">176.799,84 pts</div>
+            <div class="indic-var up">+6,07% na quinta (26/nov); maior alta diária desde o 1º turno das eleições de 2026, com indicação de Trabuco à Fazenda</div>
+          </div>
+          <div class="indic-source">Suno/CNN Brasil (26/nov)</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">S&amp;P 500</div>
+          <div class="indic-row">
+            <div class="indic-var pending">a confirmar</div>
+          </div>
+          <div class="indic-source">Mercados dos EUA fechados na quinta (26/11, Ação de Graças); sem fechamento datado desta semana</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Nasdaq Composite</div>
+          <div class="indic-row">
+            <div class="indic-var pending">a confirmar</div>
+          </div>
+          <div class="indic-source">Idem — sem fechamento datado desta semana</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Dow Jones</div>
+          <div class="indic-row">
+            <div class="indic-var pending">a confirmar</div>
+          </div>
+          <div class="indic-source">Idem — sem fechamento datado desta semana</div>
+        </div>
+      </div>
+    </div>
+    <div class="indic-block">
+      <div class="indic-block-title">Juros &amp; Inflação</div>
+      <div class="indic-grid">
+        <div class="indic">
+          <div class="indic-name">Selic</div>
+          <div class="indic-row">
+            <div class="indic-value">13,75% a.a.</div>
+            <div class="indic-var neutral">mantida desde a reunião de 03-04/nov, que encerrou o ciclo de cortes; próxima decisão do Copom em 08-09/12/2026</div>
+          </div>
+          <div class="indic-source">Banco Central do Brasil</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Fed Funds</div>
+          <div class="indic-row">
+            <div class="indic-value">3,75% – 4,00%</div>
+            <div class="indic-var neutral">mantida desde 28/out; CME FedWatch projeta 80-85% de chance de ALTA (não corte) em 09-10/12/2026</div>
+          </div>
+          <div class="indic-source">Federal Reserve/CME FedWatch</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">IPCA-15 (novembro)</div>
+          <div class="indic-row">
+            <div class="indic-value">4,64% (12 meses)</div>
+            <div class="indic-var down">desacelera nos 12 meses; variação mensal não localizada até o fechamento desta edição</div>
+          </div>
+          <div class="indic-source">Money Times (26/nov)</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Focus — IPCA 2026</div>
+          <div class="indic-row">
+            <div class="indic-value">5,15%</div>
+            <div class="indic-var up">sobe de 5,11% para 5,15%; Selic 2026 mantida projetada em 13,75%</div>
+          </div>
+          <div class="indic-source">Boletim Focus, Banco Central (23/nov), via Exame</div>
+        </div>
+      </div>
+    </div>
+    <div class="indic-block">
+      <div class="indic-block-title">Preço na Bomba (ANP)</div>
+      <div class="indic-grid">
+        <div class="indic">
+          <div class="indic-name">Gasolina C (média Brasil)</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 6,47/L</div>
+            <div class="indic-var down">-0,15% (ref. 15-21/nov, ante R$6,48 da semana 08-14/nov)</div>
+          </div>
+          <div class="indic-source">ANP (ref. 15-21/nov)</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Etanol Hidratado (média Brasil)</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 4,29/L</div>
+            <div class="indic-var down">-2,72% (ref. 15-21/nov, ante R$4,41); relação etanol/gasolina em 66,3%</div>
+          </div>
+          <div class="indic-source">ANP (ref. 15-21/nov)</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Diesel S-10 (média Brasil)</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 7,26/L</div>
+            <div class="indic-var down">-0,14% (ref. 15-21/nov, ante R$7,27 da semana 08-14/nov)</div>
+          </div>
+          <div class="indic-source">ANP (ref. 15-21/nov)</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Diesel comum (S-500)</div>
+          <div class="indic-row">
+            <div class="indic-var pending">a confirmar</div>
+          </div>
+          <div class="indic-source">Não localizado em fonte oficial datada até o fechamento desta edição</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">GLP P-13 (média Brasil)</div>
+          <div class="indic-row">
+            <div class="indic-var pending">a confirmar</div>
+          </div>
+          <div class="indic-source">Sem síntese nacional datada; em Fortaleza, 5ª alta semanal seguida a R$112,42 (ref. 08-14/nov)</div>
+        </div>
+      </div>
+    </div>
+    <div class="indic-block">
+      <div class="indic-block-title">Usina (CEPEA/ESALQ)</div>
+      <div class="indic-grid">
+        <div class="indic">
+          <div class="indic-name">Etanol Hidratado SP</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 2,8799/L</div>
+            <div class="indic-var up">+2,36% (semana 02-06/nov); dado mais recente localizado, sem indicador publicado nas semanas seguintes</div>
+          </div>
+          <div class="indic-source">CEPEA/ESALQ (semana 02-06/nov — desatualizado, confirmar)</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Etanol Anidro SP</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 3,5831/L</div>
+            <div class="indic-var up">+5,39% (semana 02-06/nov); mesma ressalva de atualização</div>
+          </div>
+          <div class="indic-source">CEPEA/ESALQ (semana 02-06/nov — desatualizado, confirmar)</div>
+        </div>
+      </div>
+    </div>
+    <div class="indic-block">
+      <div class="indic-block-title">Defasagem Petrobras (Abicom)</div>
+      <div class="indic-grid">
+        <div class="indic">
+          <div class="indic-name">Diesel</div>
+          <div class="indic-row">
+            <div class="indic-var pending">a confirmar</div>
+          </div>
+          <div class="indic-source">Abicom não publicou percentual datado desta semana; relatos de meados de novembro apontavam defasagem próxima de 99% — ver matéria "Mercado de Combustíveis"</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Gasolina</div>
+          <div class="indic-row">
+            <div class="indic-var pending">a confirmar</div>
+          </div>
+          <div class="indic-source">Abicom não publicou percentual datado desta semana até o fechamento desta edição</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5 MANCHETES -->
+  <div class="section-header">As 5 Manchetes da Semana</div>
+  <div class="manchetes-wrap">
+    <div class="manchete">
+      <div class="manchete-num">1</div>
+      <div class="manchete-body">
+        <div class="manchete-title">Lula escolhe Luiz Carlos Trabuco para a Fazenda a partir de 2027, e mercado dispara: Ibovespa sobe 6,07% e dólar cai a R$5,7464 na quinta (26/11)</div>
+        <div class="manchete-summary">O presidente confirmou o presidente do conselho do Bradesco como futuro ministro da Fazenda, substituindo Dario Durigan a partir de janeiro de 2027. A notícia, somada à desaceleração do IPCA-15 (alta de 4,64% em 12 meses, segundo a Money Times), impulsionou o Ibovespa a 176.799,84 pontos — maior alta diária desde o 1º turno das eleições — e derrubou o dólar a R$5,7464, 4ª queda seguida e menor valor desde 13/11.</div>
+      </div>
+    </div>
+    <div class="manchete">
+      <div class="manchete-num">2</div>
+      <div class="manchete-body">
+        <div class="manchete-title">Câmara aprova PLP 299/2026 por 353 votos a 128 e retira R$10,5 bilhões do subsídio ao diesel da meta fiscal; texto vai à sanção</div>
+        <div class="manchete-summary">Em sessão concluída na madrugada de 24/11, a Câmara manteve o texto aprovado pelo Senado sem alterações, dispensando nova votação na casa de origem. O projeto dá ao Executivo novos instrumentos de contingenciamento e fixa um teto de 2% de crescimento real de despesas a partir de 2027. Com a aprovação, o espaço fiscal para o subsídio ao diesel em 2026 fica formalmente garantido — falta apenas a sanção presidencial.</div>
+      </div>
+    </div>
+    <div class="manchete">
+      <div class="manchete-num">3</div>
+      <div class="manchete-body">
+        <div class="manchete-title">Subvenção de R$2,12 por litro ao diesel rodoviário vence nesta quinta (26/11) sem confirmação de nova prorrogação até o fechamento desta edição</div>
+        <div class="manchete-summary">O benefício, renovado por portaria em 27/10 por mais 30 dias, chega ao fim nesta semana — repetindo o padrão mensal adotado desde setembro. O governo já indicou a intenção de reduzir o subsídio gradualmente a partir de dezembro, mas nenhuma portaria de renovação havia sido publicada no Diário Oficial até o fechamento desta edição, deixando o revendedor sem garantia de continuidade do benefício na próxima semana.</div>
+      </div>
+    </div>
+    <div class="manchete">
+      <div class="manchete-num">4</div>
+      <div class="manchete-body">
+        <div class="manchete-title">Senacon notifica despacho no Diário Oficial de 16/11 com multa a dez postos por aumento de preço sem justa causa</div>
+        <div class="manchete-summary">Mais de três semanas depois do último balanço da Operação Carga Pesada, o Ministério da Justiça publicou despachos no DOU penalizando dez postos por reajuste sem justificativa. A medida reforça os 70 processos administrativos já abertos desde setembro e mostra que a fiscalização iniciada em 23/09 continua ativa, mesmo sem balanços públicos frequentes.</div>
+      </div>
+    </div>
+    <div class="manchete">
+      <div class="manchete-num">5</div>
+      <div class="manchete-body">
+        <div class="manchete-title">Emplacamentos de elétricos e híbridos somam 495 mil unidades no acumulado de 2026 (+125,8%), após recorde de 61.860 eletrificados em outubro</div>
+        <div class="manchete-summary">Segundo a Fenabrave, outubro fechou com 40.215 híbridos (+102,74% sobre outubro de 2025) e 21.645 elétricos a bateria (+174,27%). No acumulado do ano, o segmento eletrificado já responde por uma fração crescente da frota nova, consolidando uma tendência estrutural que reduz, mês a mês, o consumo de gasolina e diesel por veículo novo vendido no país.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MERCADO DE COMBUSTÍVEIS -->
+  <div class="section-header">Mercado de Combustíveis</div>
+  <div class="article">
+    <div class="carryover-badge">Continuação · Semana anterior</div>
+    <div class="article-headline">Subsídio de R$2,12 ao diesel vence sem renovação confirmada, e Abicom já aponta defasagem perto de 100% nas refinarias</div>
+    <div class="article-deck">Prazo da subvenção-base termina nesta quinta (26/11) sem portaria nova publicada; ANP registra etanol e diesel em queda na semana, enquanto a gasolina segue estável perto de R$6,47</div>
+    <div class="article-body">
+      <p>A subvenção de <strong>R$2,12 por litro</strong> ao diesel rodoviário, renovada por portaria em 27 de outubro por mais 30 dias, chega ao fim nesta quinta-feira (26/11) — e, até o fechamento desta edição, o Ministério da Fazenda não havia publicado nova portaria de prorrogação no Diário Oficial da União. É a mesma dinâmica mensal que se repete desde setembro, quando a Medida Provisória 1.363 perdeu validade e a pasta passou a renovar o benefício por ato administrativo, sem data certa para uma solução definitiva.</p>
+      <p>O prazo vence em um momento delicado para a margem do setor: a Abicom vem reportando ao longo de novembro o diesel das refinarias da Petrobras entre <strong>R$3,23 e R$3,24 por litro abaixo da paridade de importação</strong>, uma defasagem próxima de 99% — o maior patamar do ano. Na ponta do consumidor, a ANP registrou a gasolina C em <strong>R$6,47/L</strong> na semana de 15 a 21 de novembro, praticamente estável, enquanto o etanol hidratado recuou 2,72% para <strong>R$4,29/L</strong> e o diesel S-10 cedeu levemente a R$7,26/L — a relação etanol/gasolina caiu para 66,3%, ainda dentro da faixa que favorece o etanol.</p>
+      <p>Para o revendedor, a combinação de subsídio por vencer e defasagem recorde nas refinarias é o pior cenário possível: se a portaria não for renovada nos próximos dias, o custo de aquisição do diesel pode subir de forma abrupta, sem o colchão que sustentou o preço ao longo do segundo semestre. <strong>Não feche compromissos de diesel de médio prazo nesta semana sem cláusula de revisão de preço</strong>, e monitore o Diário Oficial diariamente até a confirmação — ou não — da prorrogação.</p>
+    </div>
+    <div class="article-opiniao"><span class="opiniao-label">Análise do editor</span><p>O governo já avisou que quer reduzir o subsídio a partir de dezembro, mas continua renovando-o mês a mês sem anunciar um cronograma de transição. Essa indefinição deliberada empurra para o revendedor o risco que a área econômica não quer assumir publicamente — e quem decidiu que "o governo sempre renova" está apostando num padrão que pode quebrar justamente na semana em que menos se espera.</p></div>
+  </div>
+
+  <!-- POLÍTICA (notícia quente) -->
+  <div class="section-header">Política &middot; Quente</div>
+  <div class="article">
+    <div class="carryover-badge">Continuação · Semana anterior</div>
+    <div class="article-headline">Câmara aprova ajuste fiscal com 353 votos a 128 e garante R$10,5 bilhões de espaço para o subsídio ao diesel fora da meta de 2026</div>
+    <div class="article-deck">PLP 299/2026 foi mantido sem alterações pelos deputados em sessão concluída na madrugada de 24/11 e segue diretamente para sanção presidencial; MP do crédito de R$6,6 bi à ANP continua sem confirmação de sanção</div>
+    <div class="article-body">
+      <p>A Câmara dos Deputados aprovou, em sessão concluída na madrugada de <strong>24 de novembro</strong>, o texto-base do <strong>PLP 299/2026</strong> por 353 votos a 128, com 5 abstenções — folgadamente acima dos 257 votos necessários para uma lei complementar. O relator, deputado Mauro Benevides Filho (União-CE), recomendou a manutenção integral do texto aprovado pelo Senado em 12/11, o que evita o retorno da matéria à casa de origem e acelera o caminho até a sanção presidencial.</p>
+      <p>O ponto que interessa direto ao revendedor é a autorização para até <strong>R$10,5 bilhões</strong> em despesas com a subvenção ao diesel ficarem fora do cálculo da meta fiscal de 2026 — o mesmo mecanismo que, na prática, sustenta o espaço orçamentário para a subvenção de R$2,12 por litro que vence nesta semana. Emenda da oposição que tentava bloquear essa exclusão foi rejeitada por 319 a 129. Em paralelo, a <strong>MP 1.389/2026</strong>, que abre R$6,605 bilhões em crédito à ANP para pagar produtores e importadores, continua sem confirmação de sanção ou execução orçamentária até o fechamento desta edição.</p>
+      <p>Com a aprovação na Câmara, a última barreira legislativa para sustentar o programa de subsídios ao diesel em 2026 foi superada — falta apenas a sanção presidencial, dada como formalidade. Mas o espaço fiscal aprovado não resolve, por si só, se a portaria mensal de R$2,12 será renovada: são instrumentos distintos. <strong>Acompanhe separadamente a sanção do PLP 299 e a publicação (ou não) da nova portaria de subvenção</strong> — o primeiro garante o orçamento, o segundo é que efetivamente mantém o benefício na bomba.</p>
+    </div>
+    <div class="article-opiniao"><span class="opiniao-label">Análise do editor</span><p>O Congresso fez a parte dele seis dias antes do vencimento do subsídio, abrindo o espaço fiscal que o governo pedia. Se a portaria de renovação não aparecer até a próxima edição, o atraso não será mais por falta de orçamento aprovado — será escolha política, e o revendedor que pagar a conta vai saber exatamente onde apontar o dedo.</p></div>
+  </div>
+
+  <!-- ECONOMIA BRASIL -->
+  <div class="section-header">Economia · Brasil</div>
+  <div class="article">
+    <div class="carryover-badge">Continuação · Semana anterior</div>
+    <div class="article-headline">Durigan cede a Fazenda a Trabuco a partir de 2027, e mercado comemora com Ibovespa em alta de 6% e dólar no menor nível em duas semanas</div>
+    <div class="article-deck">Indicação do presidente do conselho do Bradesco à pasta encerra a indefinição do ministro sobre o plano fiscal; IPCA-15 de novembro desacelera para 4,64% em 12 meses, segundo a Money Times</div>
+    <div class="article-body">
+      <p>O impasse que dominou a edição da semana passada — Dario Durigan sem apresentar um plano fiscal concreto — terminou de forma abrupta: o presidente Lula confirmou <strong>Luiz Carlos Trabuco</strong>, presidente do conselho de administração do Bradesco, como próximo ministro da Fazenda a partir de janeiro de 2027, início do quarto mandato. Durigan, que ocupava o cargo desde que Fernando Haddad saiu para concorrer ao governo de São Paulo, elogiou publicamente a escolha, colocou-se à disposição para a transição e descartou assumir outro posto no governo — a expectativa é de seis meses de quarentena seguidos de um doutorado.</p>
+      <p>A reação do mercado foi imediata e desproporcional ao tamanho da notícia: o <strong>Ibovespa</strong> disparou 6,07% na quinta-feira (26/11), fechando em <strong>176.799,84 pontos</strong> — a maior alta diária desde o 1º turno das eleições de 2026 —, enquanto o <strong>dólar</strong> caiu 1,25%, a R$5,7464, a quarta queda seguida e o menor fechamento desde 13 de novembro. O movimento também foi ajudado pela prévia da inflação: o <strong>IPCA-15 de novembro</strong> subiu para 4,64% em 12 meses, uma desaceleração, segundo a Money Times — ainda que o índice mensal específico não tenha sido localizado até o fechamento desta edição.</p>
+      <p>Para o posto, a lição é direta: o custo de capital e o câmbio reagem mais forte a sinalização política do que a qualquer dado fundamentalista isolado — em um único pregão, de baixa liquidez por causa do feriado de Ação de Graças nos EUA, o dólar recuou mais do que em semanas inteiras de notícia fiscal ruim. <strong>Aproveite a janela de dólar mais baixo para fechar compras de insumo importado que estavam travadas</strong>, mas não trate o nível de R$5,74 como novo piso permanente — o pregão foi de baixa liquidez, e a confirmação da tendência só vem com os próximos fechamentos.</p>
+    </div>
+    <div class="article-opiniao"><span class="opiniao-label">Análise do editor</span><p>Seis dias atrás, o problema era um ministro que prometia um plano e nunca entregava. Hoje, o mercado comprou na antecipação de um nome, não de uma política — e isso é exatamente o tipo de euforia que costuma devolver parte dos ganhos quando a novidade do nome passa e a pergunta de novembro volta: qual é, de fato, o ajuste fiscal prometido?</p></div>
+  </div>
+
+  <!-- ECONOMIA INTERNACIONAL -->
+  <div class="section-header">Economia · Internacional</div>
+  <div class="article">
+    <div class="article-headline">Fed mantém juros em 3,75%-4,00%, mas mercado já prevê alta em dezembro; petróleo recua para perto de US$92 em meados de novembro</div>
+    <div class="article-deck">CME FedWatch aponta probabilidade entre 80% e 85% de elevação na reunião de 9 e 10 de dezembro, cenário raro depois de um ciclo de cortes; Brent e WTI vinham perdendo força desde a retomada de exportações no Oriente Médio</div>
+    <div class="article-body">
+      <p>O Federal Reserve manteve a taxa básica dos Estados Unidos entre <strong>3,75% e 4,00%</strong> na decisão de 28 de outubro, repetindo o nível da reunião anterior. O que chama atenção para a reunião de <strong>9 e 10 de dezembro</strong> é a inversão de expectativa: contratos futuros de Fed Funds, monitorados pela ferramenta CME FedWatch, passaram a precificar entre 80% e 85% de chance de uma <strong>alta</strong> de juros — não um corte —, um cenário raro depois de meses de ciclo de flexibilização monetária nos EUA.</p>
+      <p>No mercado de petróleo, o movimento até a última leitura confirmada, em 18 de novembro, foi de queda: o <strong>Brent</strong> para janeiro recuou 1,27% naquele pregão, a US$91,95 o barril, e o <strong>WTI</strong> cedeu para a faixa de US$82-83. A pressão vinha da retomada das exportações no Oriente Médio e da queda nas taxas de frete, que ampliaram a oferta disponível no mercado global — mas sem fechamento datado localizado para a semana de 23 a 27/11 até o encerramento desta edição.</p>
+      <p>Para o posto, a combinação de juro americano potencialmente mais alto e petróleo mais barato em dólares é ambígua: juro maior nos EUA tende a fortalecer o dólar globalmente, o que encareceria a importação de combustíveis em reais — mas, no caso específico do Brasil nesta semana, o fator doméstico (a indicação de Trabuco) dominou e empurrou o dólar para baixo, na direção contrária. <strong>Não presuma que o alívio cambial desta semana veio do cenário externo</strong> — ele foi, na prática, uma exceção política local que pode não se repetir se o Fed confirmar a alta em dezembro.</p>
+    </div>
+  </div>
+
+  <!-- VAREJO -->
+  <div class="section-header">Varejo</div>
+  <div class="article">
+    <div class="carryover-badge">Continuação · Semana anterior</div>
+    <div class="article-headline">Senacon multa dez postos por despacho publicado em 16/11, e Operação Carga Pesada completa mais de um mês sem balanço consolidado</div>
+    <div class="article-deck">Despachos no Diário Oficial da União penalizam estabelecimentos por aumento de preço sem justa causa; CNC projeta Black Friday de R$11,52 bilhões, maior volume desde 2014, mas com avanço mais fraco que em 2025</div>
+    <div class="article-body">
+      <p>Mais de três semanas depois do último balanço público da <strong>Operação Carga Pesada</strong> — que somava, em outubro, 70 processos administrativos sancionadores e 39 notificações a postos em 21 estados —, o Ministério da Justiça publicou no Diário Oficial da União de <strong>16 de novembro</strong> despachos que penalizam <strong>dez postos de combustíveis</strong> por aumento de preço sem justa causa. A fiscalização, iniciada em 23 de setembro após cerca de 330 denúncias recebidas pela ANP, reúne Senacon, Procons estaduais e municipais e a própria ANP.</p>
+      <p>A publicação confirma o padrão identificado na edição anterior: o silêncio entre balanços não significa trégua na fiscalização, mas o tempo que a análise processual costuma levar antes de uma nova rodada de decisões. Em paralelo, a Confederação Nacional do Comércio (CNC) projeta uma <strong>Black Friday de R$11,52 bilhões</strong> em 2026 — o maior volume desde 2014 —, mas com avanço de apenas 1,8%, abaixo dos 3,2% registrados em 2025, em meio a juros de crédito ao consumidor elevados.</p>
+      <p>Para o revendedor, a multa a dez postos é um recado direto: a documentação de custo (CIF, frete, ICMS, PMPF) continua sendo o que decide se uma notificação se transforma em sanção ou é arquivada, mesmo meses depois da fiscalização inicial. <strong>Revise agora a composição de custo dos últimos 60 dias</strong> e tenha-a pronta para apresentação — o padrão de 2026 mostra que decisões administrativas chegam com defasagem de semanas, não de dias, em relação à autuação original.</p>
+    </div>
+    <div class="article-opiniao"><span class="opiniao-label">Análise do editor</span><p>Dez postos multados por despacho, divulgado quase um mês depois da fiscalização, é prova de que a Senacon não abandonou o caso — só trabalha num ritmo que a imprensa raramente acompanha de perto. Quem avaliou, há três semanas, que "a operação esfriou" só porque não saiu balanço novo, está medindo rigor regulatório pela velocidade do noticiário, não pela velocidade real do processo administrativo.</p></div>
+  </div>
+
+  <!-- AUTOMOTIVO -->
+  <div class="section-header">Automotivo</div>
+  <div class="article">
+    <div class="article-headline">Elétricos e híbridos somam 495 mil emplacamentos no acumulado de 2026, alta de 125,8%, após outubro recorde de 61.860 unidades</div>
+    <div class="article-deck">Fenabrave registra 40.215 híbridos (+102,74%) e 21.645 elétricos a bateria (+174,27%) em outubro; dados parciais de novembro mostram BYD Dolphin Mini e Geely EX2 na liderança do segmento 100% elétrico</div>
+    <div class="article-body">
+      <p>Outubro fechou como o melhor mês da série para veículos eletrificados no Brasil: segundo a Fenabrave, foram <strong>61.860 emplacamentos</strong> de híbridos e elétricos, dos quais 40.215 híbridos — alta de 102,74% sobre outubro de 2025 — e 21.645 elétricos a bateria, salto de 174,27% no mesmo comparativo. No acumulado de janeiro a outubro, o segmento já soma <strong>495.130 unidades</strong>, avanço de 125,8% sobre o mesmo período de 2025.</p>
+      <p>Dados parciais de novembro, ainda sem fechamento oficial da Fenabrave, mostram o <strong>BYD Dolphin Mini</strong> e o <strong>Geely EX2</strong> disputando a liderança do ranking de elétricos mais vendidos do mês, com 1.143 e 952 emplacamentos registrados até o momento, respectivamente — uma diferença de apenas 191 unidades. O ritmo de crescimento do segmento eletrificado contrasta com o mercado de veículos leves como um todo, que registrou queda de 11,4% na primeira quinzena de novembro por efeito de calendário, segundo dado já citado na edição anterior.</p>
+      <p>Para o posto, a curva de adoção de elétricos e híbridos virou tendência estrutural, não mais um nicho: o segmento eletrificado cresce a taxas de três dígitos ano a ano, mesmo em um mercado total de veículos leves que oscila por efeitos sazonais. <strong>Inclua o ritmo de eletrificação no planejamento de médio prazo do mix de bomba</strong> — cada híbrido ou elétrico novo que entra na frota é, no limite, um consumidor de gasolina ou diesel que não vai mais crescer ao mesmo ritmo do mercado total.</p>
+    </div>
+  </div>
+
+  <!-- VERIMO SEGUROS -->
+  <div class="verimo">
+    <div class="verimo-kicker">Benefício do Clube</div>
+    <div class="verimo-title">Seguros Verimo — Economia média de 25%</div>
+    <p>Acesso a <strong>todas as seguradoras</strong> via plataforma Verimo (Ramsés é franqueado). Cotação comparativa para qualquer apólice — pessoal, do posto, da família, dos funcionários.</p>
+    <p class="ramos">Auto · Patrimonial · Vida · Frota · RC Ambiental · RC Geral · Lucros Cessantes · Saúde &amp; Odonto · Vida em Grupo</p>
+    <span class="savings">25% de economia média</span>
+    <p>Apólice vencendo? Envie para análise:</p>
+    <a href="https://wa.me/5565992657008" class="cta">(65) 99265-7008</a>
+  </div>
+
+  <!-- LUMEN POSTO CLUB -->
+  <div class="cta-club">
+    <div class="kicker">Lumen Posto Club</div>
+    <div class="title">Inteligência semanal pro revendedor de combustíveis</div>
+    <div class="sub">Newsletter semanal, painel diário de cotações, comunidade de revendedores e as análises do Ramsés sobre o mercado de combustíveis no Brasil.</div>
+    <div class="links">
+      <div class="link-row">
+        <span class="lbl">Site</span>
+        <a href="https://lumenpostoclub.com.br" class="val">lumenpostoclub.com.br</a>
+      </div>
+      <div class="link-row">
+        <span class="lbl">Instagram</span>
+        <a href="https://instagram.com/eusouramses" class="val">@eusouramses</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- COLOFON -->
+  <div class="colofon">
+    <div class="brand">Lumen Posto Club</div>
+    <div class="tagline">Inteligência semanal para o revendedor de combustíveis</div>
+    <div class="fontes">
+      <strong>Fontes consultadas nesta edição</strong>
+      CNN Brasil, Suno Notícias, Imirante, Brasil Inovador, O Reporter e São Joaquim Online — indicação de Luiz Carlos Trabuco à Fazenda a partir de 2027 e reação do mercado em 26/11/2026 (Ibovespa +6,07% a 176.799,84 pts; dólar -1,25% a R$5,7464); Money Times — IPCA-15 de novembro/2026 (4,64% em 12 meses) e acompanhamento do pregão de 26/11; Metrópoles, SpaceMoney e BPMoney — detalhes da transição Durigan–Trabuco na Fazenda; Atlas Público, SINASEFE, NTVB, Mixvale e Poder Nacional — aprovação do PLP 299/2026 na Câmara em 23-24/11/2026 (353 votos a 128; emendas rejeitadas por 319 a 129); Mercado Consumo (via IPTL/Edenred Ticket Log), Novacana, Garagem360 e Agência Infra — histórico da subvenção de R$2,12/litro ao diesel e da Portaria MF nº 3.181 (27/10/2026); CNN Brasil, Jornal do Comércio, Canal Rural, Metrópoles e Times Brasil — relatos da Abicom sobre defasagem do diesel das refinarias Petrobras em novembro/2026; ANP e Terra Brasil Notícias — síntese semanal de preços de gasolina, etanol e diesel (ref. 15-21/11/2026); O Povo — preço do GLP em Fortaleza (ref. 08-14/11/2026); CEPEA/ESALQ e Brasil Agro — indicador do etanol produtor em São Paulo (semana 02-06/11/2026); Banco Central do Brasil — Selic e Boletim Focus; Federal Reserve e CME FedWatch — Fed Funds e probabilidade de alta em dezembro/2026; Exame — Boletim Focus de 23/11/2026; Ministério da Justiça/Senacon e Atlas Público — despachos da Operação Carga Pesada (DOU de 16/11/2026); CNC, via Mercado Consumo — projeção da Black Friday 2026; Fenabrave e Webmotors — emplacamentos de veículos elétricos e híbridos em outubro/2026 e ranking parcial de novembro. Pendentes nesta edição por ausência de fechamento datado até o encerramento: Brent, WTI, S&amp;P 500, Nasdaq, Dow Jones, EUR/BRL, DXY, Bitcoin, Diesel comum (S-500), GLP P-13 nacional e percentuais exatos da defasagem Abicom (diesel e gasolina).
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
