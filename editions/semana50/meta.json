@@ -1,0 +1,11 @@
+{
+  "edicao": 50,
+  "periodo": "06 a 11 / Dez / 2026",
+  "friday": "2026-12-11",
+  "generated_at": "2026-12-11T20:10:26.756Z",
+  "fontes": "SpaceMoney, Money Times, Istoé Dinheiro, Brasil61 — dólar, Ibovespa, bolsas americanas e decisão do Copom (09/dez/2026); Gazeta do Povo, Safras & Mercado, SBT News, Jornal do Comércio, BP Money — decisão do Fed (09/dez/2026); brapi.dev — índice DXY e dólar global; Fortune, Cryptobriefing, Journal Arta — Bitcoin; Terra Brasil Notícias — síntese semanal ANP (ref. 29/nov-05/dez/2026); CEPEA/ESALQ via NovaCana — etanol produtor SP (semana 30/nov-04/dez/2026); SpaceMoney — última leitura disponível da defasagem Abicom (22/10, desatualizada); Congresso em Foco, Canal Rural, Folha PE, Diário do Comércio, BP Money — sanção do PLP 299/2026 como Lei Complementar 239/2026; TNH1, A Crítica, Contadores CNT, Agência Brasil — Ato Cotepe/PMPF nº 31/2026 (Confaz); Central do Varejo, Conversion, Fast Company Brasil, Neotrust — resultado da Black Friday 2026; Mecânica Online, Autodata, Cenário Energia — Fenabrave (emplacamentos eletrificados, acumulado 2026); Garagem360, O Povo, Acessa, Brasil de Fato — subsídio diesel R$2,12/L; Agência Gov/Senacon — Operação Carga Pesada. Pendentes nesta edição por ausência de fechamento datado até o encerramento: Brent, WTI, EUR/BRL, Diesel comum (S-500), GLP P-13 nacional, IPCA-15 de dezembro e percentuais exatos da defasagem Abicom (diesel e gasolina).",
+  "indicadores_blocks": 7,
+  "manchetes_count": 5,
+  "has_pending_data": true,
+  "generated_by": "manual (Claude, sem chamada à API Anthropic) — gerador antigo scripts/gerar-newsletter.mjs descontinuado"
+}

@@ -1,0 +1,164 @@
+{
+  "indicadores": [
+    {
+      "title": "Petróleo & Energia",
+      "items": [
+        { "name": "Brent (USD/barril)", "value": null, "variation": "a confirmar", "direction": "pending", "source": "Sem fechamento datado localizado nesta edição; última leitura datada: queda de 5%, a US$107,76 (Trading Economics, 02/nov) — defasada" },
+        { "name": "WTI (USD/barril)", "value": null, "variation": "a confirmar", "direction": "pending", "source": "Sem fechamento datado localizado nesta edição até o encerramento" }
+      ]
+    },
+    {
+      "title": "Moedas",
+      "items": [
+        { "name": "USD/BRL", "value": "R$ 5,68", "variation": "-0,66% (quarta, 09/dez); acumula alta de 2,13% no mês e 3,60% no ano", "direction": "down", "source": "SpaceMoney/Money Times (09/dez)" },
+        { "name": "EUR/BRL", "value": null, "variation": "a confirmar", "direction": "pending", "source": "Fontes conflitantes nesta edição (R$6,17 PTAX 04/dez vs. R$5,94 sem data confirmada)" },
+        { "name": "DXY (Dollar Index)", "value": "104,91 pts", "variation": "véspera da decisão do Fed (08/dez); tocou máxima de 21 meses acima de 105 pts em 03/dez", "direction": "up", "source": "brapi.dev (08/dez)" },
+        { "name": "Bitcoin (USD)", "value": "US$ 48.740", "variation": "queda acentuada no mês; tocou mínima de 1 ano em 03/dez", "direction": "down", "source": "Fortune (09/dez)" }
+      ]
+    },
+    {
+      "title": "Bolsas",
+      "items": [
+        { "name": "Ibovespa", "value": "167.989 pts", "variation": "+0,16% na quarta (09/dez); rompeu sequência de 6 quedas seguidas", "direction": "down", "source": "SpaceMoney/Money Times (09/dez)" },
+        { "name": "S&P 500", "value": "7.258,07 pts", "variation": "+0,01% (09/dez), após oscilar até -1,4% nas mínimas do dia", "direction": "down", "source": "Money Times (09/dez)" },
+        { "name": "Nasdaq Composite", "value": "24.063,38 pts", "variation": "+0,16% (09/dez), após oscilar até -1,5% nas mínimas do dia", "direction": "down", "source": "Money Times (09/dez)" },
+        { "name": "Dow Jones", "value": "50.735,17 pts", "variation": "-0,01% (09/dez); praticamente estável após perder quase 600 pontos intradia", "direction": "neutral", "source": "Money Times (09/dez)" }
+      ]
+    },
+    {
+      "title": "Juros & Inflação",
+      "items": [
+        { "name": "Selic", "value": "13,75% a.a.", "variation": "mantida por unanimidade na reunião de 09/dez, última de 2026 e 2ª seguida de manutenção; Copom eleva projeção de inflação no horizonte relevante para 3,6%", "direction": "neutral", "source": "Banco Central do Brasil/Copom (09/dez)" },
+        { "name": "Fed Funds", "value": "4,00% – 4,25%", "variation": "ALTA de 0,25 p.p. em 09/dez, 2ª alta do ano, decisão unânime", "direction": "up", "source": "Federal Reserve/FOMC (09/dez)" },
+        { "name": "IPCA-15 (novembro)", "value": "4,64% (12 meses)", "variation": "ref. novembro; desacelerou nos 12 meses — leitura de dezembro ainda não divulgada até o fechamento desta edição", "direction": "down", "source": "Money Times (ref. nov, desatualizado — confirmar)" },
+        { "name": "Focus — IPCA 2026", "value": "5,18%", "variation": "sobe de 5,17% para 5,18%; Selic 2026 mantida projetada em 13,75%", "direction": "up", "source": "Boletim Focus, Banco Central (07/dez), via Istoé Dinheiro" }
+      ]
+    },
+    {
+      "title": "Preço na Bomba (ANP)",
+      "items": [
+        { "name": "Gasolina C (média Brasil)", "value": "R$ 6,47/L", "variation": "estável, sem variação (ref. 29/nov-05/dez, 2ª semana seguida parada)", "direction": "neutral", "source": "ANP, via Terra Brasil Notícias (ref. 29/nov-05/dez)" },
+        { "name": "Etanol Hidratado (média Brasil)", "value": "R$ 4,35/L", "variation": "+0,69% (ref. 29/nov-05/dez)", "direction": "up", "source": "ANP, via Terra Brasil Notícias (ref. 29/nov-05/dez)" },
+        { "name": "Diesel S-10 (média Brasil)", "value": "R$ 7,19/L", "variation": "-0,83% (ref. 29/nov-05/dez)", "direction": "down", "source": "ANP, via Terra Brasil Notícias (ref. 29/nov-05/dez)" },
+        { "name": "Diesel comum (S-500)", "value": null, "variation": "a confirmar", "direction": "pending", "source": "Não localizado em fonte oficial datada até o fechamento desta edição" },
+        { "name": "GLP P-13 (média Brasil)", "value": null, "variation": "a confirmar", "direction": "pending", "source": "Síntese semanal da ANP para dezembro/2026 não localizada com dado de GLP nesta busca" }
+      ]
+    },
+    {
+      "title": "Usina (CEPEA/ESALQ)",
+      "items": [
+        { "name": "Etanol Hidratado SP", "value": "R$ 2,9703/L", "variation": "-0,1% (semana 30/nov-04/dez); baixa liquidez por incertezas sobre cobrança de PIS/Cofins", "direction": "down", "source": "CEPEA/ESALQ, via NovaCana (semana 30/nov-04/dez)" },
+        { "name": "Etanol Anidro SP", "value": "R$ 3,5127/L", "variation": "-1,8% (semana 30/nov-04/dez)", "direction": "down", "source": "CEPEA/ESALQ, via NovaCana (semana 30/nov-04/dez)" }
+      ]
+    },
+    {
+      "title": "Defasagem Petrobras (Abicom)",
+      "items": [
+        { "name": "Diesel", "value": null, "variation": "a confirmar", "direction": "pending", "source": "Abicom sem dado datado de dezembro; última leitura foi de 108% (R$3,53/L) no fechamento de 22/10 — desatualizada, confirmar" },
+        { "name": "Gasolina", "value": null, "variation": "a confirmar", "direction": "pending", "source": "Abicom sem dado datado desde 24/07 (45% naquela data) — desatualizada, confirmar" }
+      ]
+    }
+  ],
+
+  "manchetes": [
+    {
+      "numero": 1,
+      "headline": "Fed sobe juros a 4,00%-4,25% e Copom mantém Selic em 13,75% na mesma \"Super Quarta\" (09/12); dólar cai a R$5,68 e Ibovespa rompe sequência de 6 quedas",
+      "resumo": "Em uma mesma quarta-feira, o Federal Reserve elevou os juros americanos em 0,25 ponto, para 4,00%-4,25% — segunda alta do ano —, enquanto o Copom manteve a Selic em 13,75% na última reunião de 2026. O dólar recuou 0,66%, a R$5,68, e o Ibovespa subiu 0,16%, a 167.989 pontos, interrompendo seis sessões seguidas de queda. Wall Street oscilou até 1,5% nas mínimas do dia antes de fechar perto da estabilidade."
+    },
+    {
+      "numero": 2,
+      "headline": "Lula sanciona PLP dos Combustíveis como Lei Complementar 239/2026 com \"jabutis\": R$10,5 bi fora da meta fiscal para o diesel e antecipação de R$3 bi do Fundo Social",
+      "resumo": "O presidente Lula sancionou, sem vetos, em 24 de novembro, o PLP 299/2026, convertido na Lei Complementar 239/2026, garantindo até R$10,5 bilhões fora da meta fiscal de 2026 para sustentar o subsídio de R$2,12/L ao diesel. O texto chegou à sanção com dispositivos estranhos ao ajuste fiscal original — entre eles, a antecipação de até R$3 bilhões do Fundo Social de 2027 destinados a saúde e educação, segundo reportagens da Folha PE e do Diário do Comércio."
+    },
+    {
+      "numero": 3,
+      "headline": "ANP: diesel cai 0,83% e etanol sobe 0,69% na semana de 29/11 a 05/12; gasolina segue estável em R$6,47/L pela 2ª semana seguida",
+      "resumo": "A síntese semanal da ANP para o período de 29 de novembro a 5 de dezembro mostrou o diesel S-10 recuando 0,83%, a R$7,19/L, e o etanol hidratado subindo 0,69%, a R$4,35/L. A gasolina C permaneceu em R$6,47/L pela segunda semana seguida. No CEPEA/ESALQ, o etanol produtor em São Paulo também recuou na semana — hidratado -0,1% e anidro -1,8% —, em meio a baixa liquidez ligada a incertezas sobre a cobrança de PIS/Cofins."
+    },
+    {
+      "numero": 4,
+      "headline": "Confaz atualiza preços de referência do ICMS (Ato Cotepe/PMPF nº 31) para QAV, etanol anidro, GNV, GNI e óleo combustível a partir de 1º de dezembro",
+      "resumo": "O Confaz publicou o Ato Cotepe/PMPF nº 31/2026, atualizando os preços médios ponderados ao consumidor final que os estados usam para calcular o ICMS de querosene de aviação, etanol anidro combustível, GNV, GNI e óleo combustível, com vigência a partir de 1º de dezembro. Gasolina e diesel seguem a cobrança por valor fixo por litro, não alterada pelo ato. A mudança traz tanto reajustes quanto reduções, variando por estado e por combustível."
+    },
+    {
+      "numero": 5,
+      "headline": "Black Friday fica ~12% abaixo da projeção: e-commerce fatura R$11,66 bi em 4 dias, com ticket médio em queda de 5,5% apesar de mais pedidos",
+      "resumo": "O e-commerce brasileiro faturou R$5,45 bilhões na sexta-feira da Black Friday (27/11), alta de 3% sobre 2025, com pedidos subindo 10,5% — mas o ticket médio caiu 5,5%, para R$519,79, segundo a Neotrust. No acumulado de quatro dias, o faturamento somou R$11,66 bilhões, cerca de 12% abaixo do esperado pelo mercado, enquanto a CNC projetava R$11,52 bilhões pela metodologia própria da entidade, que inclui lojas físicas."
+    }
+  ],
+
+  "mercado": {
+    "headline": "Diesel cai 0,83% e etanol sobe 0,69% na semana da ANP, enquanto subsídio de R$2,12/L chega ao terceiro mês sem data certa de fim",
+    "deck": "Levantamento de 29/nov a 05/dez mostra gasolina estável em R$6,47/L; Confaz atualiza preços de referência do ICMS a partir de 1º/dez, e Abicom segue sem publicar a defasagem de dezembro",
+    "body": [
+      "A síntese semanal da ANP referente ao período de 29 de novembro a 5 de dezembro mostrou o <strong>diesel S-10</strong> recuando 0,83%, para R$7,19/L, enquanto o <strong>etanol hidratado</strong> subiu 0,69%, a R$4,35/L — direção oposta à do CEPEA/ESALQ, onde o indicador do etanol produtor em São Paulo caiu 0,1% no hidratado e 1,8% no anidro na semana de 30/nov a 4/dez, em meio a baixa liquidez ligada a incertezas sobre a cobrança de PIS/Cofins. A <strong>gasolina C</strong> ficou estável, em R$6,47/L, pela segunda semana seguida.",
+      "No mesmo período, o Confaz publicou o <strong>Ato Cotepe/PMPF nº 31/2026</strong>, atualizando os preços médios ponderados ao consumidor final usados pelos estados para calcular o ICMS de QAV, etanol anidro combustível, GNV, GNI e óleo combustível a partir de 1º de dezembro — gasolina e diesel seguem a regra de valor fixo por litro, que não é alterada por esse ato. Enquanto isso, a <strong>Abicom</strong> não publicou nenhum número de defasagem desde o fechamento de 22 de outubro, quando apontou o diesel das refinarias da Petrobras 108% abaixo da paridade de importação (R$3,53/L) — mais de seis semanas sem atualização pública.",
+      "Para o revendedor, o cenário é de aparente calmaria na bomba (gasolina parada, diesel em leve queda) sobre uma base que continua desconhecida: sem o número atualizado da Abicom, não há como saber se a defasagem nas refinarias aumentou ou diminuiu desde outubro, e o <strong>subsídio de R$2,12/L</strong> ao diesel rodoviário — renovado em 26/11 por mais 30 dias — vence novamente por volta de 26 de dezembro, sem garantia de nova prorrogação. <strong>Mantenha o colchão de caixa para o diesel pronto para um eventual reajuste entre o Natal e o Ano Novo</strong>, período de menor liquidez de mercado e de decisões administrativas mais lentas."
+    ],
+    "carryover": true,
+    "opiniao": "O padrão de renovação mês a mês do subsídio já dura desde setembro, e o governo nunca publicou um cronograma de transição. Cada ciclo de 30 dias que passa sem decisão definitiva é um mês em que o revendedor carrega, sozinho, o risco que a Fazenda prefere não assumir às claras."
+  },
+
+  "politica": {
+    "headline": "Lula sanciona PLP dos Combustíveis com \"jabutis\" e garante R$10,5 bi fora da meta fiscal para o diesel, mas abre brecha para antecipar R$3 bi do Fundo Social de 2027",
+    "deck": "Lei Complementar 239/2026 foi publicada sem vetos em 24/11, resolvendo a pendência da edição anterior, mas trouxe dispositivos estranhos ao texto original do ajuste fiscal, segundo reportagens",
+    "body": [
+      "O presidente Lula sancionou, sem vetos, em 24 de novembro, o PLP 299/2026, convertido em <strong>Lei Complementar 239/2026</strong> e publicado em edição extra do Diário Oficial da União — resolvendo a pendência que a edição anterior deste informativo deixou em aberto, quando o texto ainda aguardava sanção após a aprovação na Câmara por 353 votos a 128. A norma autoriza até <strong>R$10,5 bilhões</strong> em subvenção ao diesel ficarem fora do cálculo da meta de resultado primário de 2026, viabilizando formalmente o espaço fiscal que sustenta a subvenção de R$2,12/L renovada mês a mês desde setembro.",
+      "O texto, no entanto, chegou à sanção carregado de \"jabutis\" — dispositivos sem relação direta com o ajuste fiscal original, segundo reportagens da Folha PE e do Diário do Comércio. Entre eles, a possibilidade de antecipar para 2026 até <strong>R$3 bilhões</strong> de recursos do Fundo Social que estavam reservados para saúde e educação em 2027, além de uma trava para o crescimento de despesas da União a partir de 2027. O relator, deputado Mauro Benevides Filho, manteve o texto do Senado sem alterações, o que evitou o retorno da matéria à casa de origem e acelerou a sanção em menos de 24 horas após a votação final.",
+      "Para o posto, a sanção fecha a discussão sobre se há orçamento aprovado para sustentar o subsídio ao diesel em 2026 — a resposta, agora, é sim. O que continua aberto é o cronograma: a lei garante o espaço fiscal, mas não obriga o Ministério da Fazenda a renovar a portaria mensal de R$2,12/L, que vence outra vez por volta de 26 de dezembro. <strong>Separe, no seu controle de custos, o que é orçamento garantido por lei do que é decisão administrativa renovável mês a mês</strong> — são instrumentos diferentes, e só o segundo decide se o benefício continua na bomba em janeiro."
+    ],
+    "carryover": true,
+    "opiniao": "O Congresso resolveu, em uma lei, o problema fiscal do diesel e, de brinde, adiantou recursos de saúde e educação de 2027 para tapar buracos de 2026. Quem comemora a sanção sem ler os jabutis está aplaudindo a parte boa de uma conta que o ano que vem vai cobrar de outro bolso."
+  },
+
+  "economiaBrasil": {
+    "headline": "Copom mantém Selic em 13,75% na última reunião do ano, e Ibovespa rompe sequência de 6 quedas na \"Super Quarta\"",
+    "deck": "Decisão unânime pela segunda reunião seguida interrompe o ciclo de cortes iniciado em 2026; dólar recua a R$5,68 mesmo com o Fed subindo juros horas antes",
+    "body": [
+      "O Copom decidiu, por unanimidade, manter a <strong>Selic em 13,75% ao ano</strong> na reunião de 9 de dezembro — a última de 2026 e a segunda seguida de manutenção, confirmando a interrupção do ciclo de cortes que trouxe a taxa dos 15% do início do ano até o nível atual. O comunicado trouxe poucas novidades sobre o calendário de 2027, mas elevou a projeção de inflação do Comitê para o horizonte relevante a 3,6%, sinal de que o espaço para retomar os cortes continua condicionado à evolução dos preços.",
+      "A decisão saiu horas depois de o Federal Reserve elevar os juros americanos — movimento que, em teoria, fortalece o dólar globalmente —, mas o mercado doméstico reagiu na direção contrária: o <strong>dólar</strong> recuou 0,66% nesta quarta, para <strong>R$5,68</strong>, e o <strong>Ibovespa</strong> subiu 0,16%, a 167.989 pontos, interrompendo uma sequência de seis sessões consecutivas de queda. Ainda assim, o real segue pressionado no mês: a moeda americana acumula alta de 2,13% em dezembro e de 3,60% no ano, em meio a um dólar global que tocou, em 3 de dezembro, a maior cotação em 21 meses.",
+      "Para o posto, a mensagem do Copom é de cautela, não de alívio: juro parado em 13,75% significa custo de capital de giro ainda elevado para financiar estoque de combustível, sem sinal de corte no horizonte imediato. <strong>Não planeje renegociação de linhas de crédito supondo queda de juro no primeiro trimestre de 2027</strong> — o comunicado do Copom não deu nenhuma garantia nesse sentido, e a alta do Fed no mesmo dia reduz, se tanto, o espaço para o Banco Central se adiantar."
+    ],
+    "carryover": false,
+    "opiniao": null
+  },
+
+  "economiaInternacional": {
+    "headline": "Fed sobe juros a 4,00%-4,25% pela 2ª vez no ano, e dólar global toca máxima de 21 meses antes de ceder na \"Super Quarta\"",
+    "deck": "Decisão unânime do FOMC em 09/12 eleva expectativa de juros para 2027; índices de Wall Street fecham perto da estabilidade após oscilar até 1,5% nas mínimas do dia",
+    "body": [
+      "O Federal Reserve elevou a taxa básica de juros dos Estados Unidos em <strong>0,25 ponto percentual</strong>, para a faixa de <strong>4,00% a 4,25%</strong>, na reunião de 9 de dezembro — a segunda alta do ano, depois do movimento de setembro que já havia encerrado um longo ciclo de cortes. A decisão foi unânime, ao contrário da reunião anterior, decidida por 10 votos a 2, e o comunicado reiterou o compromisso do Fed com a estabilidade de preços, sem detalhar o ritmo de novas altas em 2027.",
+      "O <strong>índice do dólar (DXY)</strong> havia tocado, em 3 de dezembro, a maior cotação em 21 meses, acima de 105 pontos, em meio a apostas de que os juros americanos permaneceriam altos por mais tempo. Na própria quarta-feira da decisão, Wall Street chegou a cair até 1,5% nas mínimas intradiárias — com o Dow Jones perdendo quase 600 pontos em determinado momento —, mas recuperou boa parte das perdas até o fechamento: <strong>S&amp;P 500</strong> a 7.258,07 pontos (+0,01%), <strong>Nasdaq Composite</strong> a 24.063,38 pontos (+0,16%) e <strong>Dow Jones</strong> a 50.735,17 pontos (-0,01%), praticamente estáveis.",
+      "Para o posto, o recado mais relevante é que o mercado já precifica uma nova alta de 50 pontos-base do Fed no primeiro trimestre de 2027 — um cenário raro vindo de um banco central que, há poucos meses, ainda cortava juros. Juro americano mais alto tende a fortalecer o dólar e encarecer a importação de insumos e combustíveis em reais, mesmo quando, como ocorreu nesta quarta, o efeito doméstico (decisão do Copom, fluxo de capital) empurra a cotação na direção contrária por alguns dias. <strong>Trate a queda do dólar desta semana como exceção de curto prazo, não como tendência</strong> — o pano de fundo externo continua sendo de juro americano em alta, não em queda."
+    ],
+    "carryover": false,
+    "opiniao": null
+  },
+
+  "varejo": {
+    "headline": "Black Friday fica abaixo da projeção da CNC: e-commerce fatura R$5,45 bi na sexta, mas ticket médio cai 5,5%",
+    "deck": "Pedidos sobem 10,5% e faturamento online avança 3% sobre 2025, segundo a Neotrust, mas o resultado de 4 dias (R$11,66 bi) ficou cerca de 12% abaixo do esperado; Senacon completa 6 semanas sem novo balanço da Operação Carga Pesada",
+    "body": [
+      "A Black Friday de 2026 fechou com sinais mistos para o varejo brasileiro: segundo a Neotrust, o e-commerce faturou <strong>R$5,45 bilhões</strong> somente na sexta-feira (27/11), alta de 3% sobre 2025, com o número de pedidos subindo 10,5% — mas o ticket médio caiu 5,5%, de R$549,83 para <strong>R$519,79</strong>. No acumulado de quatro dias, incluindo a quinta-feira anterior e o fim de semana seguinte, o faturamento somou R$11,66 bilhões, cerca de 12% abaixo da expectativa de mercado, segundo a Conversion. A projeção da CNC para o período era de R$11,52 bilhões — a maior desde 2014 —, mas a entidade usa metodologia própria, que mede o comércio de forma mais ampla, incluindo lojas físicas.",
+      "Enquanto o varejo processava o resultado, a fiscalização de preços nos postos completou mais de seis semanas sem novo balanço público: o último dado da <strong>Operação Carga Pesada</strong> — movida por Senacon, Procons estaduais e ANP — segue sendo o de 24 de outubro, com 70 processos administrativos sancionadores e 39 notificações a postos em 21 estados, motivados por cerca de 330 denúncias recebidas desde o início da operação, em 23 de setembro. Não há indicação pública de que a operação tenha sido encerrada, mas também não há atualização nova no período coberto por esta edição.",
+      "Para o revendedor de combustíveis — fora do radar direto da Black Friday, mas sensível ao humor de consumo —, o ticket médio em queda é o dado mais relevante: consumidores compraram mais itens, porém mais baratos, um padrão que a Black Friday brasileira vem repetindo desde 2025 e que tende a se refletir em menor movimento na loja de conveniência do posto no fim de novembro e início de dezembro. <strong>Não espere repique de tráfego na loja de conveniência por efeito Black Friday</strong> — o padrão deste ano foi de volume maior com gasto menor por cliente, o oposto do que compensaria em margem."
+    ],
+    "carryover": true,
+    "opiniao": "Seis semanas de silêncio da Operação Carga Pesada não é sinal de trégua — é o tempo normal que um processo administrativo leva entre notificação e decisão. Quem relaxou a composição de custo achando que \"a fiscalização esfriou\" só porque não saiu balanço novo vai se surpreender com a próxima rodada de sanções, que não aparece no noticiário até o dia em que aparece no Diário Oficial."
+  },
+
+  "automotivo": {
+    "headline": "Híbridos e elétricos já são 20,92% dos emplacamentos no acumulado de 2026, quase o dobro da fatia de 2025",
+    "deck": "Fenabrave registra 559.170 unidades eletrificadas entre janeiro e novembro, com plug-in batendo recorde mensal em novembro; entidade mantém projeção de crescimento de 12,8% para o ano",
+    "body": [
+      "O segmento eletrificado fechou os onze primeiros meses de 2026 com <strong>559.170 unidades</strong> emplacadas entre híbridos e elétricos, equivalente a <strong>20,92%</strong> de todos os automóveis e comerciais leves vendidos no país — quase o dobro dos 10,75% registrados no mesmo período de 2025, segundo a Fenabrave. Os híbridos somam 349.203 unidades no acumulado, alta de 97,2% sobre 2025, enquanto os elétricos puros chegam a 209.967 unidades, crescimento de 207,7% no mesmo comparativo.",
+      "Novembro isolado trouxe outro recorde: os híbridos plug-in alcançaram <strong>22.011 emplacamentos</strong> no mês, alta de 4,5% sobre outubro e de 134% na comparação com novembro de 2025 — o melhor resultado mensal da categoria desde que a Fenabrave passou a destacá-la separadamente. A entidade mantém a projeção de crescimento de 12,8% para o mercado total de veículos em 2026, o que levaria o ano a fechar perto de 5,59 milhões de emplacamentos.",
+      "Para o posto, a curva de eletrificação deixou de ser uma tendência distante e passou a aparecer nos números fechados do ano: um em cada cinco veículos novos vendidos em 2026 já não consome gasolina ou diesel da forma tradicional, e a velocidade de crescimento — praticamente dobrando a participação em um ano — é mais rápida do que a maioria das projeções de mercado assumia há doze meses. <strong>Reveja o horizonte de planejamento do mix de bomba para ciclos de 12-18 meses, não de 3-5 anos</strong> — na velocidade atual, a participação de eletrificados pode superar 30% do mercado novo já em 2027."
+    ],
+    "carryover": true,
+    "opiniao": "A Fenabrave avisou, mês após mês, que a eletrificação cresceria rápido — e o mercado, de forma geral, ainda planeja como se tivesse uma década de gasolina e diesel garantida pela frente. Quem trata 20,92% como \"ainda é pouco\" está contando o número certo com a régua errada: há um ano, essa fatia era a metade disso."
+  },
+
+  "fontes": "SpaceMoney, Money Times, Istoé Dinheiro, Brasil61 — dólar, Ibovespa, bolsas americanas e decisão do Copom (09/dez/2026); Gazeta do Povo, Safras & Mercado, SBT News, Jornal do Comércio, BP Money — decisão do Fed (09/dez/2026); brapi.dev — índice DXY e dólar global; Fortune, Cryptobriefing, Journal Arta — Bitcoin; Terra Brasil Notícias — síntese semanal ANP (ref. 29/nov-05/dez/2026); CEPEA/ESALQ via NovaCana — etanol produtor SP (semana 30/nov-04/dez/2026); SpaceMoney — última leitura disponível da defasagem Abicom (22/10, desatualizada); Congresso em Foco, Canal Rural, Folha PE, Diário do Comércio, BP Money — sanção do PLP 299/2026 como Lei Complementar 239/2026; TNH1, A Crítica, Contadores CNT, Agência Brasil — Ato Cotepe/PMPF nº 31/2026 (Confaz); Central do Varejo, Conversion, Fast Company Brasil, Neotrust — resultado da Black Friday 2026; Mecânica Online, Autodata, Cenário Energia — Fenabrave (emplacamentos eletrificados, acumulado 2026); Garagem360, O Povo, Acessa, Brasil de Fato — subsídio diesel R$2,12/L; Agência Gov/Senacon — Operação Carga Pesada. Pendentes nesta edição por ausência de fechamento datado até o encerramento: Brent, WTI, EUR/BRL, Diesel comum (S-500), GLP P-13 nacional, IPCA-15 de dezembro e percentuais exatos da defasagem Abicom (diesel e gasolina)."
+}
