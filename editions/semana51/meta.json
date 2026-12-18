@@ -1,0 +1,11 @@
+{
+  "edicao": 51,
+  "periodo": "13 a 18 / Dez / 2026",
+  "friday": "2026-12-18",
+  "generated_at": "2026-12-18T00:00:00.000Z",
+  "fontes": "SpaceMoney — fechamento do Brent e do WTI (15/dez/2026); Brasil61, brapi.dev — dólar, euro e Ibovespa (15-16/dez/2026); Times Brasil, Eixos, Canal Rural — síntese semanal da ANP (ref. 06-12/dez/2026, gasolina, etanol, diesel S-10 e GLP P-13); CEPEA/ESALQ via NovaCana — etanol produtor SP, última leitura disponível (semana 30/nov-04/dez/2026); SpaceMoney — última leitura disponível da defasagem Abicom (22/10, desatualizada); notícias STF, CUT, O Liberal, BP Money, InvestNews, IOB — julgamento da escala 5x2 e jornada de 42 horas (12-16/dez/2026); A Crítica, Garagem360, Agência Brasil, Agência Gov — balanço de fiscalização da Senacon (07/dez/2026); Central do Varejo, Gironews, BP Money, Viva — projeção de Natal da CNC (R$103,7 bi); Autodata, brapi.dev — fechamento de novembro da Fenabrave. Pendentes nesta edição por ausência de fechamento datado até o encerramento: DXY, Bitcoin, S&P 500, Nasdaq, Dow Jones, Diesel comum (S-500), IPCA-15 de dezembro, Boletim Focus da semana e percentuais exatos da defasagem Abicom (diesel e gasolina).",
+  "indicadores_blocks": 7,
+  "manchetes_count": 5,
+  "has_pending_data": true,
+  "generated_by": "manual (Claude, sem chamada à API Anthropic) — gerador antigo scripts/gerar-newsletter.mjs descontinuado"
+}

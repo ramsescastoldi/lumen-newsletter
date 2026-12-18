@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Posto em Dia | Edição 51 — Lumen Posto Club</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; background: #f5f0e3; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    color: #111;
+    background: #f5f0e3;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .paper {
+    max-width: 660px;
+    margin: 0 auto;
+    background: #ffffff;
+    box-shadow: 0 0 0 1px #e1d7b8;
+    padding-bottom: 24px;
+  }
+
+  /* ============ MASTHEAD ============ */
+  .masthead {
+    border-bottom: 3px double #003459;
+    padding: 22px 20px 14px;
+    text-align: center;
+    background: #ffffff;
+  }
+  .masthead .top-rule {
+    border-top: 6px solid #003459;
+    margin: -22px -20px 16px;
+  }
+  .masthead h1 {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 50px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    line-height: 1;
+    color: #111;
+  }
+  .masthead .subtitle {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: #555;
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+  }
+  .masthead .meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid #d0d0d0;
+    font-size: 10px;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+  .masthead .meta .edicao { color: #003459; font-weight: 800; }
+
+  /* ============ SECTION HEADER ============ */
+  .section-header {
+    font-family: Georgia, serif;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: #003459;
+    padding: 0 20px;
+    margin: 28px 0 14px;
+    border-top: 2px solid #003459;
+    padding-top: 10px;
+  }
+  .section-header::after {
+    content: "";
+    display: block;
+    border-top: 1px solid #d0d0d0;
+    margin: 8px -20px 0;
+  }
+
+  /* ============ INDICADORES FINANCEIROS (TABLOIDE DE COTAÇÕES) ============ */
+  .indic-wrap { padding: 0 20px; }
+  .indic-block {
+    margin-bottom: 14px;
+    border: 1px solid #d8d8d8;
+    background: #fbfbf7;
+  }
+  .indic-block-title {
+    font-family: Georgia, serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #fff;
+    background: #003459;
+    padding: 6px 10px;
+    font-weight: 700;
+  }
+  .indic-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .indic {
+    padding: 9px 12px;
+    border-bottom: 1px solid #ecece4;
+    border-right: 1px solid #ecece4;
+  }
+  .indic:nth-child(2n) { border-right: none; }
+  .indic-full {
+    grid-column: span 2;
+    border-right: none;
+  }
+  .indic-name {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #555;
+    margin-bottom: 3px;
+    font-weight: 600;
+  }
+  .indic-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .indic-value {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: 800;
+    color: #111;
+  }
+  .indic-var {
+    font-family: Georgia, serif;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .indic-var.up { color: #c0392b; }
+  .indic-var.up::before { content: "▲ "; color: #c0392b; }
+  .indic-var.down { color: #1e8449; }
+  .indic-var.down::before { content: "▼ "; color: #1e8449; }
+  .indic-var.neutral { font-style: italic; color: #777; }
+  .indic-var.pending { font-style: italic; color: #777; }
+  .indic-source {
+    font-size: 9px;
+    color: #888;
+    margin-top: 2px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* ============ MANCHETES (5) ============ */
+  .manchetes-wrap { padding: 0 20px; }
+  .manchete {
+    padding: 20px 0;
+    border-top: 1px solid #e6e6e6;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .manchete:first-child { border-top: none; padding-top: 6px; }
+  .manchete-num {
+    font-family: Georgia, serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: #003459;
+    line-height: 0.85;
+    min-width: 46px;
+    text-align: center;
+    margin-top: -2px;
+  }
+  .manchete-body { flex: 1; }
+  .manchete-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 21px;
+    font-weight: 700;
+    color: #111;
+    line-height: 1.22;
+    margin-bottom: 8px;
+  }
+  .manchete-summary {
+    font-size: 15px;
+    line-height: 1.55;
+    color: #333;
+  }
+
+  /* ============ ARTIGOS LONGOS ============ */
+  .article {
+    padding: 0 20px;
+    margin-bottom: 6px;
+  }
+  .article-headline {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: #111;
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+  .article-deck {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 16px;
+    color: #555;
+    line-height: 1.45;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e6e6e6;
+  }
+  .article-body p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #1a1a1a;
+    margin-bottom: 12px;
+  }
+  .article-body p:first-of-type::first-letter {
+    font-family: Georgia, serif;
+    font-size: 56px;
+    font-weight: 900;
+    float: left;
+    line-height: 0.9;
+    padding: 4px 8px 0 0;
+    color: #003459;
+  }
+  .article-body strong { color: #003459; }
+
+  /* ============ VERIMO (RODAPÉ) ============ */
+  .verimo {
+    margin: 32px 20px 0;
+    border: 2px solid #003459;
+    padding: 22px;
+    background: #fbfbf7;
+  }
+  .verimo-kicker {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #003459;
+    margin-bottom: 8px;
+    font-weight: 800;
+  }
+  .verimo-title {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: #111;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .verimo p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #333;
+    margin-bottom: 8px;
+  }
+  .verimo p strong { color: #003459; }
+  .verimo .ramos {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.6;
+  }
+  .verimo .savings {
+    display: block;
+    margin: 14px 0 6px;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: #003459;
+  }
+  .verimo .cta {
+    display: block;
+    background: #003459;
+    color: #fff !important;
+    text-align: center;
+    padding: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    font-size: 16px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 14px;
+  }
+
+  /* ============ BLOCO LUMEN POSTO CLUB ============ */
+  .cta-club {
+    margin: 32px 20px 0;
+    background: #003459;
+    padding: 30px 24px;
+    color: #fff;
+    text-align: center;
+  }
+  .cta-club .kicker {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #C9A84C;
+    margin-bottom: 12px;
+    font-weight: 800;
+  }
+  .cta-club .title {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.22;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .cta-club .sub {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #cfd6dd;
+    margin-bottom: 22px;
+  }
+  .cta-club .links {
+    border-top: 1px solid #1d4467;
+    padding-top: 18px;
+  }
+  .cta-club .link-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 15px;
+    color: #fff;
+    margin: 8px 0;
+    line-height: 1.4;
+  }
+  .cta-club .link-row .lbl {
+    font-family: Georgia, serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #C9A84C;
+    font-weight: 800;
+  }
+  .cta-club .link-row .val {
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  /* ============ COLOFON ============ */
+  .colofon {
+    text-align: center;
+    padding: 30px 20px 12px;
+    border-top: 2px solid #003459;
+    margin-top: 30px;
+  }
+  .colofon .brand {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-weight: 800;
+    color: #111;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .colofon .tagline {
+    font-style: italic;
+    font-size: 12px;
+    color: #555;
+    margin-top: 6px;
+    font-family: Georgia, serif;
+  }
+  .colofon .fontes {
+    font-size: 11px;
+    color: #666;
+    margin-top: 14px;
+    line-height: 1.5;
+    padding-top: 12px;
+    border-top: 1px solid #d0d0d0;
+  }
+  .colofon .fontes strong {
+    color: #003459;
+    text-transform: uppercase;
+    font-style: normal;
+    letter-spacing: 1.5px;
+    font-size: 10px;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* ============ CARRYOVER BADGE + ANÁLISE DO EDITOR ============ */
+  .carryover-badge {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #888;
+    border-left: 3px solid #C9A84C;
+    padding-left: 8px;
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+  .article-opiniao {
+    margin-top: 20px;
+    padding: 14px 16px;
+    background: #f5f0e3;
+    border-left: 4px solid #003459;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .opiniao-label {
+    font-family: Georgia, serif;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: #003459;
+    font-weight: 800;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .article-opiniao p {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #333;
+    margin: 0;
+  }
+
+  /* ============ PDF PAGE BREAKS (evitar quebra no meio de blocos) ============ */
+  /* Truque-chave: overflow:hidden cria novo block-formatting-context, forçando o */
+  /* Chromium a respeitar break-inside (sem isso, ele ignora quando há grid/flex). */
+
+  .indic-block {
+    break-inside: avoid; page-break-inside: avoid;
+    overflow: hidden;
+  }
+  .indic-grid  { break-inside: avoid; page-break-inside: avoid; }
+  .indic       { break-inside: avoid; page-break-inside: avoid; }
+
+  /* Section header não fica órfão no fim de página */
+  .section-header { break-after: avoid; page-break-after: avoid; break-inside: avoid; page-break-inside: avoid; }
+
+  /* Cada manchete (1-5) fica unida */
+  .manchete {
+    break-inside: avoid; page-break-inside: avoid;
+    overflow: hidden;
+  }
+
+  /* Cada matéria longa começa em página própria (são >400mm, não cabem juntas) */
+  .article {
+    page-break-before: always; break-before: page;
+    break-inside: auto; /* parágrafos quebram dentro, mas headline+deck protegidos abaixo */
+  }
+  .article:first-of-type { page-break-before: auto; break-before: auto; }
+
+  /* Headline + deck precisam ficar juntos com o início do corpo */
+  .article-headline {
+    break-inside: avoid; page-break-inside: avoid;
+    break-after: avoid; page-break-after: avoid;
+  }
+  .article-deck {
+    break-inside: avoid; page-break-inside: avoid;
+    break-after: avoid; page-break-after: avoid;
+  }
+  .article-body p {
+    break-inside: avoid; page-break-inside: avoid;
+    orphans: 3; widows: 3;
+  }
+
+  /* Bloco Verimo (rodapé editorial) em página própria */
+  .verimo {
+    page-break-before: always; break-before: page;
+    break-inside: avoid; page-break-inside: avoid;
+    overflow: hidden;
+  }
+
+  /* Colofon (lista de fontes) em página própria */
+  .colofon {
+    page-break-before: always; break-before: page;
+    break-inside: avoid; page-break-inside: avoid;
+    overflow: hidden;
+  }
+</style>
+</head>
+<body>
+
+<div class="paper">
+
+  <!-- MASTHEAD -->
+  <div class="masthead">
+    <div class="top-rule"></div>
+    <h1>Posto em Dia</h1>
+    <div class="subtitle">O Semanário do Revendedor de Combustíveis</div>
+    <div class="meta">
+      <span class="edicao">Edição 51</span>
+      <span>13 a 18 / Dez / 2026</span>
+    </div>
+  </div>
+
+  <!-- INDICADORES FINANCEIROS -->
+  <div class="section-header">Indicadores Financeiros</div>
+  <div class="indic-wrap">
+    <div class="indic-block">
+      <div class="indic-block-title">Petróleo &amp; Energia</div>
+      <div class="indic-grid">
+        <div class="indic">
+          <div class="indic-name">Brent (USD/barril)</div>
+          <div class="indic-row">
+            <div class="indic-value">US$ 83,17</div>
+            <div class="indic-var down">-1,9% (terça, 15/dez); menor nível desde 6/ago — mercado precifica sobreoferta global em 2027</div>
+          </div>
+          <div class="indic-source">SpaceMoney (15/dez)</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">WTI (USD/barril)</div>
+          <div class="indic-row">
+            <div class="indic-value">US$ 76,08</div>
+            <div class="indic-var down">-1,9% (terça, 15/dez); menor nível desde 5/ago</div>
+          </div>
+          <div class="indic-source">SpaceMoney (15/dez)</div>
+        </div>
+      </div>
+    </div>
+    <div class="indic-block">
+      <div class="indic-block-title">Moedas</div>
+      <div class="indic-grid">
+        <div class="indic">
+          <div class="indic-name">USD/BRL</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 5,77</div>
+            <div class="indic-var neutral">quase estável (quarta, 16/dez); Ptax do BC em R$5,76 (-0,31%)</div>
+          </div>
+          <div class="indic-source">Brasil61/Banco Central (16/dez)</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">EUR/BRL</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 6,15</div>
+            <div class="indic-var neutral">fechamento de quarta, 16/dez</div>
+          </div>
+          <div class="indic-source">Brasil61 (16/dez)</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">DXY (Dollar Index)</div>
+          <div class="indic-row">
+            <div class="indic-var pending">a confirmar</div>
+          </div>
+          <div class="indic-source">Sem fechamento datado para a semana localizado até o encerramento desta edição</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Bitcoin (USD)</div>
+          <div class="indic-row">
+            <div class="indic-var pending">a confirmar</div>
+          </div>
+          <div class="indic-source">Sem fechamento datado para a semana localizado até o encerramento desta edição</div>
+        </div>
+      </div>
+    </div>
+    <div class="indic-block">
+      <div class="indic-block-title">Bolsas</div>
+      <div class="indic-grid">
+        <div class="indic">
+          <div class="indic-name">Ibovespa</div>
+          <div class="indic-row">
+            <div class="indic-value">162.465 pts</div>
+            <div class="indic-var down">-0,66% (terça, 15/dez); 4ª queda seguida; acumula -8,91% em dezembro</div>
+          </div>
+          <div class="indic-source">Brasil61/brapi.dev (15/dez)</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">S&amp;P 500</div>
+          <div class="indic-row">
+            <div class="indic-var pending">a confirmar</div>
+          </div>
+          <div class="indic-source">Sem fechamento datado para a semana localizado até o encerramento desta edição</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Nasdaq Composite</div>
+          <div class="indic-row">
+            <div class="indic-var pending">a confirmar</div>
+          </div>
+          <div class="indic-source">Sem fechamento datado para a semana localizado até o encerramento desta edição</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Dow Jones</div>
+          <div class="indic-row">
+            <div class="indic-var pending">a confirmar</div>
+          </div>
+          <div class="indic-source">Sem fechamento datado para a semana localizado até o encerramento desta edição</div>
+        </div>
+      </div>
+    </div>
+    <div class="indic-block">
+      <div class="indic-block-title">Juros &amp; Inflação</div>
+      <div class="indic-grid">
+        <div class="indic">
+          <div class="indic-name">Selic</div>
+          <div class="indic-row">
+            <div class="indic-value">13,75% a.a.</div>
+            <div class="indic-var neutral">sem reunião do Copom nesta semana; próxima decisão só em 2027</div>
+          </div>
+          <div class="indic-source">Banco Central do Brasil/Copom (decisão de 09/dez, mantida)</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Fed Funds</div>
+          <div class="indic-row">
+            <div class="indic-value">4,00% – 4,25%</div>
+            <div class="indic-var neutral">sem reunião do FOMC nesta semana; decisão de 09/dez mantida</div>
+          </div>
+          <div class="indic-source">Federal Reserve/FOMC (decisão de 09/dez)</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">IPCA-15 (dezembro)</div>
+          <div class="indic-row">
+            <div class="indic-var pending">a confirmar</div>
+          </div>
+          <div class="indic-source">Coleta do IBGE encerrada em 15/dez; divulgação ainda não ocorreu até o fechamento desta edição</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Focus — IPCA 2026</div>
+          <div class="indic-row">
+            <div class="indic-var pending">a confirmar</div>
+          </div>
+          <div class="indic-source">Boletim Focus desta semana não localizado até o fechamento desta edição</div>
+        </div>
+      </div>
+    </div>
+    <div class="indic-block">
+      <div class="indic-block-title">Preço na Bomba (ANP)</div>
+      <div class="indic-grid">
+        <div class="indic">
+          <div class="indic-name">Gasolina C (média Brasil)</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 6,46/L</div>
+            <div class="indic-var down">-0,15% (ref. 06-12/dez, 2ª semana seguida de queda)</div>
+          </div>
+          <div class="indic-source">ANP, via Times Brasil/Eixos (ref. 06-12/dez)</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Etanol Hidratado (média Brasil)</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 4,37/L</div>
+            <div class="indic-var up">+0,46% (ref. 06-12/dez); paridade com a gasolina em 67,65% na média nacional</div>
+          </div>
+          <div class="indic-source">ANP, via Canal Rural (ref. 06-12/dez)</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Diesel S-10 (média Brasil)</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 7,11/L</div>
+            <div class="indic-var down">-1,11% (ref. 06-12/dez)</div>
+          </div>
+          <div class="indic-source">ANP, via Times Brasil (ref. 06-12/dez)</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Diesel comum (S-500)</div>
+          <div class="indic-row">
+            <div class="indic-var pending">a confirmar</div>
+          </div>
+          <div class="indic-source">Não localizado em fonte oficial datada até o fechamento desta edição</div>
+        </div>
+        <div class="indic indic-full">
+          <div class="indic-name">GLP P-13 (botijão 13kg, média Brasil)</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 115,62</div>
+            <div class="indic-var up">+0,44% (ref. 06-12/dez); Norte segue com o botijão mais caro do país, a R$124</div>
+          </div>
+          <div class="indic-source">ANP, via Times Brasil (ref. 06-12/dez)</div>
+        </div>
+      </div>
+    </div>
+    <div class="indic-block">
+      <div class="indic-block-title">Usina (CEPEA/ESALQ)</div>
+      <div class="indic-grid">
+        <div class="indic">
+          <div class="indic-name">Etanol Hidratado SP</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 2,9703/L</div>
+            <div class="indic-var down">-0,1% (semana 30/nov-04/dez); sem leitura mais recente localizada até o fechamento</div>
+          </div>
+          <div class="indic-source">CEPEA/ESALQ, via NovaCana (semana 30/nov-04/dez — última disponível)</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Etanol Anidro SP</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 3,5127/L</div>
+            <div class="indic-var down">-1,8% (semana 30/nov-04/dez); sem leitura mais recente localizada até o fechamento</div>
+          </div>
+          <div class="indic-source">CEPEA/ESALQ, via NovaCana (semana 30/nov-04/dez — última disponível)</div>
+        </div>
+      </div>
+    </div>
+    <div class="indic-block">
+      <div class="indic-block-title">Defasagem Petrobras (Abicom)</div>
+      <div class="indic-grid">
+        <div class="indic">
+          <div class="indic-name">Diesel</div>
+          <div class="indic-row">
+            <div class="indic-var pending">a confirmar</div>
+          </div>
+          <div class="indic-source">Abicom sem dado datado desde o fechamento de 22/10 (108%, R$3,53/L) — mais de 8 semanas sem atualização pública</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Gasolina</div>
+          <div class="indic-row">
+            <div class="indic-var pending">a confirmar</div>
+          </div>
+          <div class="indic-source">Abicom sem dado datado desde 24/07 (45% naquela data) — desatualizada, confirmar</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5 MANCHETES -->
+  <div class="section-header">As 5 Manchetes da Semana</div>
+  <div class="manchetes-wrap">
+    <div class="manchete">
+      <div class="manchete-num">1</div>
+      <div class="manchete-body">
+        <div class="manchete-title">STF mantém escala 5x2 em vigor a partir de quarta (16/dez); jornada máxima cai de 44h para 42h e atinge em cheio a escala de frentistas</div>
+        <div class="manchete-summary">O ministro Flávio Dino, do STF, manteve a regra de transição da escala 5x2, que começou a valer nesta quarta-feira (16/dez), com a jornada semanal máxima caindo de 44 para 42 horas. Sem acordo coletivo, as 42 horas podem ser distribuídas em cinco dias de até 8h24, e os 24 minutos diários que excedem a 8ª hora não geram adicional de hora extra automático até 15/12/2027. A decisão ainda depende de referendo do plenário do STF.</div>
+      </div>
+    </div>
+    <div class="manchete">
+      <div class="manchete-num">2</div>
+      <div class="manchete-body">
+        <div class="manchete-title">Petróleo desaba à mínima de 4 meses: Brent fecha a US$83,17 (-1,9%) e WTI a US$76,08 em 15/dez, sob temor de sobreoferta global em 2027</div>
+        <div class="manchete-summary">O Brent recuou 1,9% nesta terça-feira (15/dez), a US$83,17 por barril, o menor nível desde 6 de agosto, enquanto o WTI caiu ao mesmo ritmo, a US$76,08, mínima desde 5 de agosto. Analistas citam a percepção de que os estoques globais de petróleo vão aumentar em 2027, com a oferta crescendo acima do consumo, somada à queda da confiança econômica na Alemanha, no menor nível em seis meses.</div>
+      </div>
+    </div>
+    <div class="manchete">
+      <div class="manchete-num">3</div>
+      <div class="manchete-body">
+        <div class="manchete-title">Ibovespa cai pela 4ª sessão seguida, aos 162.465 pontos, e acumula perda de 8,91% em dezembro; dólar oscila perto de R$5,77</div>
+        <div class="manchete-summary">O Ibovespa recuou 0,66% na terça-feira (15/dez), a 162.465 pontos, menor nível desde janeiro e quarta queda consecutiva, pressionado por juros altos no exterior e pela fraqueza da China. O índice já acumula perda de 8,91% somente em dezembro. O dólar, por sua vez, seguiu em relativa estabilidade — R$5,77 na terça e na quarta (16/dez), com a Ptax do Banco Central fechando a R$5,76.</div>
+      </div>
+    </div>
+    <div class="manchete">
+      <div class="manchete-num">4</div>
+      <div class="manchete-body">
+        <div class="manchete-title">ANP: gasolina e diesel caem na semana de 06 a 12/dez, mas GLP sobe 0,44% e etanol hidratado avança 0,46%, a R$4,37/L</div>
+        <div class="manchete-summary">A síntese semanal da ANP para o período de 6 a 12 de dezembro mostrou a gasolina C recuando 0,15%, a R$6,46/L, e o diesel S-10 caindo 1,11%, a R$7,11/L — ambos na segunda semana seguida de queda. Na contramão, o etanol hidratado subiu 0,46%, a R$4,37/L, com paridade de 67,65% ante a gasolina na média nacional, e o botijão de GLP de 13kg avançou 0,44%, a R$115,62, com o Norte seguindo como a região mais cara do país.</div>
+      </div>
+    </div>
+    <div class="manchete">
+      <div class="manchete-num">5</div>
+      <div class="manchete-body">
+        <div class="manchete-title">Senacon fecha 2026 com 13.046 ações de fiscalização e multa 18 postos em 5 estados em R$3,1 milhões por alta abusiva de preços</div>
+        <div class="manchete-summary">A Senacon divulgou nesta segunda-feira (07/dez) o balanço de suas 13.046 ações de fiscalização entre janeiro e novembro de 2026, incluindo a multa de cerca de R$3,1 milhões aplicada a 18 postos de 5 estados por aumento abusivo de preços. A operação, iniciada em setembro após cerca de 330 denúncias recebidas pela ANP, havia notificado 39 postos em 21 estados em outubro — um lembrete de que o processo sancionador segue ativo mesmo sem balanços semanais.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MERCADO DE COMBUSTÍVEIS -->
+  <div class="section-header">Mercado de Combustíveis</div>
+    <div class="article">
+    <div class="article-headline">Gasolina e diesel caem na semana de 06 a 12/dez, mas GLP sobe 0,44% e etanol avança 0,46%; Senacon multa 18 postos em R$3,1 milhões</div>
+    <div class="article-deck">ANP registra 2ª semana seguida de queda em gasolina e diesel S-10; subsídio de R$2,12/L ao diesel, renovado em 26/11, vence de novo por volta de 26/dez sem garantia de prorrogação</div>
+    <div class="article-body">
+      <p>A síntese semanal da ANP referente ao período de 6 a 12 de dezembro mostrou a <strong>gasolina C</strong> recuando 0,15%, para R$6,46/L, e o <strong>diesel S-10</strong> caindo 1,11%, a R$7,11/L — a segunda semana seguida de queda para os dois combustíveis. Na direção contrária, o <strong>etanol hidratado</strong> subiu 0,46%, a R$4,37/L, com paridade de 67,65% ante a gasolina na média nacional (compensa em apenas 8 estados e no Distrito Federal), e o <strong>GLP P-13</strong> avançou 0,44%, para R$115,62 o botijão de 13kg, com o Norte mantendo o preço mais caro do país, a R$124.</p>
+      <p>No mesmo período, a Senacon fechou o balanço de 2026 de suas ações de fiscalização de preços: <strong>13.046 ações</strong> entre janeiro e novembro, incluindo a multa de cerca de <strong>R$3,1 milhões</strong> a 18 postos de 5 estados por aumento abusivo. A operação, batizada de Carga Pesada, começou em setembro após cerca de 330 denúncias recebidas pela ANP e já havia notificado 39 postos em 21 estados em outubro — a multa de dezembro confirma que o processo sancionador segue avançando mesmo sem balanços semanais públicos. Enquanto isso, a <strong>Abicom</strong> segue sem publicar a defasagem desde o fechamento de 22 de outubro (108% no diesel, R$3,53/L), mais de oito semanas sem atualização.</p>
+      <p>Para o revendedor, o recado é duplo: a bomba dá sinal de alívio no combustível líquido, mas o botijão de GLP encarece justamente na reta final do ano, e a fiscalização de margem não deu trégua. O <strong>subsídio de R$2,12/L</strong> ao diesel rodoviário — renovado em 26/11 por mais 30 dias — vence novamente por volta de 26 de dezembro, sem garantia de nova prorrogação. <strong>Confira a composição de preço do GLP no seu ponto de venda antes do Natal</strong> e mantenha o colchão de caixa do diesel pronto para um eventual reajuste entre o Natal e o Ano Novo, período de menor liquidez de mercado e decisões administrativas mais lentas.</p>
+    </div>
+    <div class="article-opiniao"><span class="opiniao-label">Análise do editor</span><p>Uma multa de R$3,1 milhões a 18 postos não é um número grande perto do tamanho do setor — mas é a prova de que a Senacon fechou o ano cobrando, não só ameaçando. Quem acha que "a fiscalização esfriou" porque não saiu balanço semanal vai se surpreender com a próxima rodada, que só aparece no noticiário no dia em que vira multa.</p></div>
+  </div>
+
+  <!-- POLÍTICA (notícia quente) -->
+  <div class="section-header">Política &middot; Quente</div>
+    <div class="article">
+    <div class="article-headline">STF mantém escala 5x2 em vigor desde quarta (16/dez): jornada máxima cai de 44h para 42h e obriga posto a reorganizar a escala de frentistas</div>
+    <div class="article-deck">Ministro Flávio Dino preservou o calendário de transição aprovado pelo Congresso; decisão ainda depende de referendo do plenário do STF sobre o mérito da constitucionalidade</div>
+    <div class="article-body">
+      <p>O ministro <strong>Flávio Dino</strong>, do STF, manteve a regra de transição para a implementação da jornada 5x2, que começou a valer nesta quarta-feira, 16 de dezembro, em todo o país. Na prática, a jornada semanal máxima cai de <strong>44 para 42 horas</strong>, e, na ausência de acordo coletivo, essas 42 horas podem ser distribuídas em cinco dias de até 8 horas e 24 minutos — regra que já valia desde a decisão liminar de 12 de novembro, mesmo sem negociação coletiva concluída no prazo. Durante o período de transição, os 24 minutos diários que excedem a 8ª hora não geram adicional de hora extra automático até 15 de dezembro de 2027, quando começa a segunda etapa, com a jornada caindo para 40 horas semanais.</p>
+      <p>A votação no plenário virtual somava, até a semana, placar favorável à manutenção do calendário — a decisão de Dino, no entanto, ainda depende de referendo do colegiado completo, e o Supremo vai analisar separadamente o mérito da constitucionalidade das novas regras, não apenas a medida cautelar já concedida. Para o posto, que opera em escala estendida e muitas vezes sem acordo coletivo específico do setor, a mudança chega sem aviso prévio longo: a regra dos "5 dias de até 8h24" entrou em vigor na mesma semana da decisão que a confirmou.</p>
+      <p>Na prática operacional, a conta que muda é a de quantos frentistas e atendentes cobrem a mesma janela de funcionamento com duas horas semanais a menos de jornada máxima por funcionário. <strong>Refaça a escala de turnos do posto considerando o teto de 42 horas (ou 8h24 por dia em 5 dias) já nesta semana</strong> — e verifique com o contador se o acordo coletivo da categoria na sua região já endereça a regra de hora extra do período de transição, para não acumular passivo trabalhista sem perceber.</p>
+    </div>
+    <div class="article-opiniao"><span class="opiniao-label">Análise do editor</span><p>Uma mudança de jornada que chega por decisão judicial, no meio de dezembro, sem período de adaptação real, é o tipo de regra que pune primeiro quem não tem departamento jurídico de plantão — e isso inclui a maioria dos postos do país. Vale menos esperar o acordo coletivo "resolver sozinho" e mais ajustar a escala já, porque o passivo trabalhista não espera o referendo do plenário.</p></div>
+  </div>
+
+  <!-- ECONOMIA BRASIL -->
+  <div class="section-header">Economia · Brasil</div>
+    <div class="article">
+    <div class="article-headline">Ibovespa cai pela 4ª sessão seguida e acumula -8,91% em dezembro, enquanto dólar se estabiliza perto de R$5,77</div>
+    <div class="article-deck">Índice fecha terça (15/dez) em 162.465 pontos, menor nível desde janeiro, pressionado por juros externos e fraqueza da China; IPCA-15 de dezembro ainda não foi divulgado</div>
+    <div class="article-body">
+      <p>O <strong>Ibovespa</strong> recuou 0,66% na terça-feira, 15 de dezembro, para <strong>162.465 pontos</strong> — o menor nível desde janeiro e a quarta sessão seguida de queda. No acumulado do mês, o índice já perde 8,91%, em dez quedas ao longo de 11 pregões, num movimento puxado por juros ainda altos no exterior e pela fraqueza da economia chinesa. O dólar, em contraste, mostrou relativa estabilidade: fechou a R$5,77 na terça e novamente na quarta (16/dez), com a Ptax do Banco Central encerrando a R$5,76, em queda de 0,31%.</p>
+      <p>A coleta do <strong>IPCA-15 de dezembro</strong> foi encerrada pelo IBGE em 15 de dezembro, mas a divulgação do número ainda não havia ocorrido até o fechamento desta edição — o resultado deve sair nos próximos dias e vai servir de termômetro final de inflação para o ano, depois de o IPCA-15 de novembro ter desacelerado para 4,64% em 12 meses. Sem reunião do Copom nesta semana, a Selic segue em 13,75% ao ano, decisão tomada em 9 de dezembro e sem calendário de nova reunião até 2027.</p>
+      <p>Para o posto, a combinação de bolsa em queda forte e dólar relativamente parado é um sinal de que o capital está saindo de ativos de risco no Brasil sem necessariamente fugir para fora do país — o que tende a manter o custo de capital de giro elevado sem piorar diretamente o preço em reais de insumos importados. <strong>Não trate a estabilidade do dólar como sinal de alívio nos juros</strong>: a queda da bolsa reflete cautela do investidor com o cenário doméstico, não espaço para o Banco Central cortar a Selic mais cedo.</p>
+    </div>
+  </div>
+
+  <!-- ECONOMIA INTERNACIONAL -->
+  <div class="section-header">Economia · Internacional</div>
+    <div class="article">
+    <div class="article-headline">Petróleo cai à mínima de 4 meses: Brent a US$83,17 e WTI a US$76,08 em 15/dez, com mercado já precificando sobreoferta global em 2027</div>
+    <div class="article-deck">Queda de 1,9% nos dois contratos reflete temor de estoques maiores no próximo ano e confiança econômica mais fraca na Alemanha; contratos ficam sobrevendidos pela 3ª sessão seguida</div>
+    <div class="article-body">
+      <p>O <strong>Brent</strong> fechou a terça-feira, 15 de dezembro, em queda de 1,9%, a <strong>US$83,17</strong> por barril — o menor nível desde 6 de agosto, quatro meses atrás. O <strong>WTI</strong> acompanhou o movimento, recuando ao mesmo ritmo, para <strong>US$76,08</strong>, mínima desde 5 de agosto. Segundo o analista Tamas Varga, da PVM Oil Associates, o mercado já precifica estoques globais maiores em 2027, com a oferta crescendo acima do consumo — e a inflação persistente, no entendimento dele, pesa sobre a demanda justamente no momento em que a oferta cresce.</p>
+      <p>O movimento teve reforço de dados macroeconômicos: a confiança dos investidores na Alemanha caiu mais do que o esperado em dezembro, para o menor nível em seis meses, alimentando o temor de uma demanda europeia mais fraca por energia. Pela terceira sessão seguida, tanto o Brent quanto o WTI ficaram tecnicamente sobrevendidos — uma situação que não se repetia desde julho, segundo analistas citados pela imprensa especializada.</p>
+      <p>Para o posto, petróleo mais barato no mercado internacional é, em tese, uma boa notícia — mas o efeito só chega à bomba brasileira se a Petrobras repassar a queda e se o dólar não neutralizar o ganho. Com a Abicom sem publicar a defasagem há mais de oito semanas, não há como confirmar hoje se a folga internacional já abriu espaço de reajuste para baixo nas refinarias. <strong>Acompanhe o Brent nos próximos dias antes de descartar um eventual recuo da Petrobras</strong> — petróleo na mínima de 4 meses é justamente o tipo de movimento que tende a preceder correções de preço, para cima ou para baixo.</p>
+    </div>
+  </div>
+
+  <!-- VAREJO -->
+  <div class="section-header">Varejo</div>
+    <div class="article">
+    <div class="article-headline">CNC projeta Natal de R$103,7 bi em vendas, alta real de só 0,4%, com vagas temporárias em queda e famílias ainda endividadas</div>
+    <div class="article-deck">Confederação prevê 103,3 mil contratações temporárias, abaixo das 104,8 mil do ano anterior, com lojistas citando aumento do custo operacional; e-commerce deve crescer 24,3% na data</div>
+    <div class="article-body">
+      <p>A <strong>CNC</strong> projeta faturamento de <strong>R$103,7 bilhões</strong> em vendas de Natal neste ano, alta real de apenas 0,4% sobre 2025 — um avanço baixo para a principal data do varejo brasileiro, descontada a inflação. A entidade prevê ainda 103,3 mil vagas temporárias no período, número abaixo das 104,8 mil do ano passado, atribuindo parte da queda ao aumento do custo operacional enfrentado pelos lojistas. O comércio eletrônico deve ser o destaque de crescimento, com faturamento estimado de R$33,34 bilhões na data, alta de 24,3%, enquanto vestuário e acessórios respondem por 35% das vendas totais e hiper e supermercados por 31%.</p>
+      <p>O pano de fundo de crédito segue apertado: em setembro, 81,7% das famílias brasileiras estavam endividadas, segundo levantamento da própria CNC — a primeira queda do indicador ao longo de 2026, mas ainda em patamar elevado. Analistas do setor também chamam atenção para o fato de que o peso do pico de vendas de dezembro vem diminuindo ano a ano, o que pode levar projeções de fim de ano a superestimar o resultado real do mês.</p>
+      <p>Para o revendedor de combustíveis — fora do radar direto do varejo de Natal, mas sensível ao humor geral de consumo —, o recado é de cautela: crescimento real de 0,4% em vendas, combinado com menos vagas temporárias e famílias ainda endividadas, não é o cenário de um consumidor com fôlego para gastar mais na loja de conveniência do posto. <strong>Não planeje reforço de estoque de conveniência para a última semana do ano com base em "efeito Natal aquecido"</strong> — os números da CNC indicam um consumidor cauteloso, não em disparada.</p>
+    </div>
+  </div>
+
+  <!-- AUTOMOTIVO -->
+  <div class="section-header">Automotivo</div>
+    <div class="article">
+    <div class="article-headline">Fenabrave fecha novembro com 272.806 emplacamentos, alta de 14,35% sobre 2025, e acumulado do ano já soma 5,2 milhões de veículos</div>
+    <div class="article-deck">Carros e comerciais leves avançam 15,7% no mês; motocicletas somam 192.795 unidades, o melhor novembro da série histórica; acumulado de 2026 cresce 12,45%</div>
+    <div class="article-body">
+      <p>O mercado brasileiro de veículos novos fechou novembro de 2026 com <strong>272.806 unidades</strong> emplacadas, alta de 2,73% sobre outubro e de <strong>14,35%</strong> sobre novembro de 2025, segundo a Fenabrave. No acumulado de janeiro a novembro, o total chegou a <strong>5.208.542 emplacamentos</strong>, crescimento de 12,45% sobre o mesmo período do ano passado. Carros e comerciais leves somaram 262.876 unidades no mês, avanço de 15,7% sobre novembro de 2025, com o acumulado do segmento em 2.673.310 veículos, alta de 17,13%.</p>
+      <p>As motocicletas tiveram desempenho ainda mais forte: 192.795 unidades emplacadas em novembro, o melhor resultado para o mês na série histórica da Fenabrave. O presidente da entidade atribui parte da desaceleração mensal do total (frente a outubro) ao calendário — novembro teve 19 dias úteis, dois a menos que o mês anterior — e não a uma perda de ritmo do mercado.</p>
+      <p>Para o posto, o crescimento de dois dígitos nos emplacamentos de carros, comerciais leves e motos no acumulado do ano é, em primeira leitura, boa notícia para o volume de bomba: mais veículos novos nas ruas tendem a sustentar demanda por combustível no curto e médio prazo, mesmo com a fatia eletrificada crescendo em paralelo. <strong>Use o fechamento de novembro como referência de frota ativa ao planejar a reposição de estoque de janeiro</strong> — um mercado de veículos aquecido no fim do ano costuma se traduzir em mais tráfego nas primeiras semanas do ano seguinte.</p>
+    </div>
+  </div>
+
+  <!-- VERIMO SEGUROS -->
+  <div class="verimo">
+    <div class="verimo-kicker">Benefício do Clube</div>
+    <div class="verimo-title">Seguros Verimo — Economia média de 25%</div>
+    <p>Acesso a <strong>todas as seguradoras</strong> via plataforma Verimo (Ramsés é franqueado). Cotação comparativa para qualquer apólice — pessoal, do posto, da família, dos funcionários.</p>
+    <p class="ramos">Auto · Patrimonial · Vida · Frota · RC Ambiental · RC Geral · Lucros Cessantes · Saúde &amp; Odonto · Vida em Grupo</p>
+    <span class="savings">25% de economia média</span>
+    <p>Apólice vencendo? Envie para análise:</p>
+    <a href="https://wa.me/5565992657008" class="cta">(65) 99265-7008</a>
+  </div>
+
+  <!-- LUMEN POSTO CLUB -->
+  <div class="cta-club">
+    <div class="kicker">Lumen Posto Club</div>
+    <div class="title">Inteligência semanal pro revendedor de combustíveis</div>
+    <div class="sub">Newsletter semanal, painel diário de cotações, comunidade de revendedores e as análises do Ramsés sobre o mercado de combustíveis no Brasil.</div>
+    <div class="links">
+      <div class="link-row">
+        <span class="lbl">Site</span>
+        <a href="https://lumenpostoclub.com.br" class="val">lumenpostoclub.com.br</a>
+      </div>
+      <div class="link-row">
+        <span class="lbl">Instagram</span>
+        <a href="https://instagram.com/eusouramses" class="val">@eusouramses</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- COLOFON -->
+  <div class="colofon">
+    <div class="brand">Lumen Posto Club</div>
+    <div class="tagline">Inteligência semanal para o revendedor de combustíveis</div>
+    <div class="fontes">
+      <strong>Fontes consultadas nesta edição</strong>
+      SpaceMoney — fechamento do Brent e do WTI (15/dez/2026); Brasil61, brapi.dev — dólar, euro e Ibovespa (15-16/dez/2026); Times Brasil, Eixos, Canal Rural — síntese semanal da ANP (ref. 06-12/dez/2026, gasolina, etanol, diesel S-10 e GLP P-13); CEPEA/ESALQ via NovaCana — etanol produtor SP, última leitura disponível (semana 30/nov-04/dez/2026); SpaceMoney — última leitura disponível da defasagem Abicom (22/10, desatualizada); notícias STF, CUT, O Liberal, BP Money, InvestNews, IOB — julgamento da escala 5x2 e jornada de 42 horas (12-16/dez/2026); A Crítica, Garagem360, Agência Brasil, Agência Gov — balanço de fiscalização da Senacon (07/dez/2026); Central do Varejo, Gironews, BP Money, Viva — projeção de Natal da CNC (R$103,7 bi); Autodata, brapi.dev — fechamento de novembro da Fenabrave. Pendentes nesta edição por ausência de fechamento datado até o encerramento: DXY, Bitcoin, S&amp;P 500, Nasdaq, Dow Jones, Diesel comum (S-500), IPCA-15 de dezembro, Boletim Focus da semana e percentuais exatos da defasagem Abicom (diesel e gasolina).
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
