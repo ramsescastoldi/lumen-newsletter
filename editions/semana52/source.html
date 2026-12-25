@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Posto em Dia | Edição 52 — Lumen Posto Club</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; background: #f5f0e3; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    color: #111;
+    background: #f5f0e3;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .paper {
+    max-width: 660px;
+    margin: 0 auto;
+    background: #ffffff;
+    box-shadow: 0 0 0 1px #e1d7b8;
+    padding-bottom: 24px;
+  }
+
+  /* ============ MASTHEAD ============ */
+  .masthead {
+    border-bottom: 3px double #0D1B2A;
+    padding: 22px 20px 14px;
+    text-align: center;
+    background: #ffffff;
+  }
+  .masthead .top-rule {
+    border-top: 6px solid #0D1B2A;
+    margin: -22px -20px 16px;
+  }
+  .masthead h1 {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 50px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    line-height: 1;
+    color: #111;
+  }
+  .masthead .subtitle {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: #555;
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+  }
+  .masthead .meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid #d0d0d0;
+    font-size: 10px;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+  .masthead .meta .edicao { color: #0D1B2A; font-weight: 800; }
+
+  /* ============ SECTION HEADER ============ */
+  .section-header {
+    font-family: Georgia, serif;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: #0D1B2A;
+    padding: 0 20px;
+    margin: 28px 0 14px;
+    border-top: 2px solid #0D1B2A;
+    padding-top: 10px;
+  }
+  .section-header::after {
+    content: "";
+    display: block;
+    border-top: 1px solid #d0d0d0;
+    margin: 8px -20px 0;
+  }
+
+  /* ============ INDICADORES FINANCEIROS (TABLOIDE DE COTAÇÕES) ============ */
+  .indic-wrap { padding: 0 20px; }
+  .indic-block {
+    margin-bottom: 14px;
+    border: 1px solid #d8d8d8;
+    background: #fbfbf7;
+  }
+  .indic-block-title {
+    font-family: Georgia, serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #fff;
+    background: #0D1B2A;
+    padding: 6px 10px;
+    font-weight: 700;
+  }
+  .indic-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .indic {
+    padding: 9px 12px;
+    border-bottom: 1px solid #ecece4;
+    border-right: 1px solid #ecece4;
+  }
+  .indic:nth-child(2n) { border-right: none; }
+  .indic-full {
+    grid-column: span 2;
+    border-right: none;
+  }
+  .indic-name {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #555;
+    margin-bottom: 3px;
+    font-weight: 600;
+  }
+  .indic-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .indic-value {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: 800;
+    color: #111;
+  }
+  .indic-var {
+    font-family: Georgia, serif;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .indic-var.up { color: #c0392b; }
+  .indic-var.up::before { content: "▲ "; color: #c0392b; }
+  .indic-var.down { color: #1e8449; }
+  .indic-var.down::before { content: "▼ "; color: #1e8449; }
+  .indic-var.neutral { font-style: italic; color: #777; }
+  .indic-var.pending { font-style: italic; color: #777; }
+  .indic-source {
+    font-size: 9px;
+    color: #888;
+    margin-top: 2px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* ============ MANCHETES (5) ============ */
+  .manchetes-wrap { padding: 0 20px; }
+  .manchete {
+    padding: 20px 0;
+    border-top: 1px solid #e6e6e6;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .manchete:first-child { border-top: none; padding-top: 6px; }
+  .manchete-num {
+    font-family: Georgia, serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: #0D1B2A;
+    line-height: 0.85;
+    min-width: 46px;
+    text-align: center;
+    margin-top: -2px;
+  }
+  .manchete-body { flex: 1; }
+  .manchete-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 21px;
+    font-weight: 700;
+    color: #111;
+    line-height: 1.22;
+    margin-bottom: 8px;
+  }
+  .manchete-summary {
+    font-size: 15px;
+    line-height: 1.55;
+    color: #333;
+  }
+
+  /* ============ ARTIGOS LONGOS ============ */
+  .article {
+    padding: 0 20px;
+    margin-bottom: 6px;
+  }
+  .article-headline {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: #111;
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+  .article-deck {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 16px;
+    color: #555;
+    line-height: 1.45;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e6e6e6;
+  }
+  .article-body p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #1a1a1a;
+    margin-bottom: 12px;
+  }
+  .article-body p:first-of-type::first-letter {
+    font-family: Georgia, serif;
+    font-size: 56px;
+    font-weight: 900;
+    float: left;
+    line-height: 0.9;
+    padding: 4px 8px 0 0;
+    color: #0D1B2A;
+  }
+  .article-body strong { color: #0D1B2A; }
+
+  /* ============ VERIMO (RODAPÉ) ============ */
+  .verimo {
+    margin: 32px 20px 0;
+    border: 2px solid #0D1B2A;
+    padding: 22px;
+    background: #fbfbf7;
+  }
+  .verimo-kicker {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #0D1B2A;
+    margin-bottom: 8px;
+    font-weight: 800;
+  }
+  .verimo-title {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: #111;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .verimo p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #333;
+    margin-bottom: 8px;
+  }
+  .verimo p strong { color: #0D1B2A; }
+  .verimo .ramos {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.6;
+  }
+  .verimo .savings {
+    display: block;
+    margin: 14px 0 6px;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: #0D1B2A;
+  }
+  .verimo .cta {
+    display: block;
+    background: #0D1B2A;
+    color: #fff !important;
+    text-align: center;
+    padding: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    font-size: 16px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 14px;
+  }
+
+  /* ============ BLOCO LUMEN POSTO CLUB ============ */
+  .cta-club {
+    margin: 32px 20px 0;
+    background: #0D1B2A;
+    padding: 30px 24px;
+    color: #fff;
+    text-align: center;
+  }
+  .cta-club .kicker {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #C9A84C;
+    margin-bottom: 12px;
+    font-weight: 800;
+  }
+  .cta-club .title {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.22;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .cta-club .sub {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #cfd6dd;
+    margin-bottom: 22px;
+  }
+  .cta-club .links {
+    border-top: 1px solid #1d4467;
+    padding-top: 18px;
+  }
+  .cta-club .link-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 15px;
+    color: #fff;
+    margin: 8px 0;
+    line-height: 1.4;
+  }
+  .cta-club .link-row .lbl {
+    font-family: Georgia, serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #C9A84C;
+    font-weight: 800;
+  }
+  .cta-club .link-row .val {
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  /* ============ COLOFON ============ */
+  .colofon {
+    text-align: center;
+    padding: 30px 20px 12px;
+    border-top: 2px solid #0D1B2A;
+    margin-top: 30px;
+  }
+  .colofon .brand {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-weight: 800;
+    color: #111;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .colofon .tagline {
+    font-style: italic;
+    font-size: 12px;
+    color: #555;
+    margin-top: 6px;
+    font-family: Georgia, serif;
+  }
+  .colofon .fontes {
+    font-size: 11px;
+    color: #666;
+    margin-top: 14px;
+    line-height: 1.5;
+    padding-top: 12px;
+    border-top: 1px solid #d0d0d0;
+  }
+  .colofon .fontes strong {
+    color: #0D1B2A;
+    text-transform: uppercase;
+    font-style: normal;
+    letter-spacing: 1.5px;
+    font-size: 10px;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* ============ CARRYOVER BADGE + ANÁLISE DO EDITOR ============ */
+  .carryover-badge {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #888;
+    border-left: 3px solid #C9A84C;
+    padding-left: 8px;
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+  .article-opiniao {
+    margin-top: 20px;
+    padding: 14px 16px;
+    background: #f5f0e3;
+    border-left: 4px solid #0D1B2A;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .opiniao-label {
+    font-family: Georgia, serif;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: #0D1B2A;
+    font-weight: 800;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .article-opiniao p {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #333;
+    margin: 0;
+  }
+
+  /* ============ PDF PAGE BREAKS (evitar quebra no meio de blocos) ============ */
+  /* Truque-chave: overflow:hidden cria novo block-formatting-context, forçando o */
+  /* Chromium a respeitar break-inside (sem isso, ele ignora quando há grid/flex). */
+
+  .indic-block {
+    break-inside: avoid; page-break-inside: avoid;
+    overflow: hidden;
+  }
+  .indic-grid  { break-inside: avoid; page-break-inside: avoid; }
+  .indic       { break-inside: avoid; page-break-inside: avoid; }
+
+  /* Section header não fica órfão no fim de página */
+  .section-header { break-after: avoid; page-break-after: avoid; break-inside: avoid; page-break-inside: avoid; }
+
+  /* Cada manchete (1-5) fica unida */
+  .manchete {
+    break-inside: avoid; page-break-inside: avoid;
+    overflow: hidden;
+  }
+
+  /* Cada matéria longa começa em página própria (são >400mm, não cabem juntas) */
+  .article {
+    page-break-before: always; break-before: page;
+    break-inside: auto; /* parágrafos quebram dentro, mas headline+deck protegidos abaixo */
+  }
+  .article:first-of-type { page-break-before: auto; break-before: auto; }
+
+  /* Headline + deck precisam ficar juntos com o início do corpo */
+  .article-headline {
+    break-inside: avoid; page-break-inside: avoid;
+    break-after: avoid; page-break-after: avoid;
+  }
+  .article-deck {
+    break-inside: avoid; page-break-inside: avoid;
+    break-after: avoid; page-break-after: avoid;
+  }
+  .article-body p {
+    break-inside: avoid; page-break-inside: avoid;
+    orphans: 3; widows: 3;
+  }
+
+  /* Bloco Verimo (rodapé editorial) em página própria */
+  .verimo {
+    page-break-before: always; break-before: page;
+    break-inside: avoid; page-break-inside: avoid;
+    overflow: hidden;
+  }
+
+  /* Colofon (lista de fontes) em página própria */
+  .colofon {
+    page-break-before: always; break-before: page;
+    break-inside: avoid; page-break-inside: avoid;
+    overflow: hidden;
+  }
+
+  /* ============ MARCA LUMEN + LEITURA (18/12/2026) ============ */
+  .masthead .top-rule { border-top: 6px solid #0D1B2A; box-shadow: 0 3px 0 #E9B44C; }
+  .brand-row { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 4px 0 14px; }
+  .brand-logo { height: 30px; width: auto; }
+  .brand-club { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #0D1B2A; font-weight: 700; border-left: 2px solid #E9B44C; padding-left: 12px; }
+  .section-header { border-top-color: #E9B44C; }
+  .indic-block-title { border-bottom: 3px solid #E9B44C; }
+  .manchete-num { color: #0D1B2A; border-bottom: 3px solid #E9B44C; padding-bottom: 4px; }
+  .resumo30 { margin: 18px 20px 6px; padding: 14px 16px 12px; background: #fbf6ea; border-left: 4px solid #E9B44C; break-inside: avoid; page-break-inside: avoid; }
+  .resumo30-titulo { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; font-weight: 800; color: #0D1B2A; margin-bottom: 8px; }
+  .resumo30 ul { padding-left: 18px; }
+  .resumo30 li { font-size: 16px; line-height: 1.5; color: #1a1a1a; margin-bottom: 6px; }
+  .resumo30 strong { color: #0D1B2A; }
+  .article-body p { font-size: 17px; line-height: 1.65; margin-bottom: 14px; }
+  .article-deck { font-size: 17px; }
+  .manchete-summary { font-size: 16px; line-height: 1.55; }
+  .indic-var { font-size: 13px; line-height: 1.35; }
+  .indic-source { font-size: 10px; color: #777; }
+  .indic-row { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .indic-value { white-space: nowrap; font-size: 21px; }
+  .indic-full .indic-value { white-space: normal; font-size: 19px; }
+  .article-body strong { color: #0D1B2A; background: linear-gradient(transparent 62%, #f6dfa8 62%); }
+</style>
+</head>
+<body>
+
+<div class="paper">
+
+  <!-- MASTHEAD -->
+  <div class="masthead">
+    <div class="top-rule"></div>
+    <div class="brand-row"><img class="brand-logo" src="../../assets/marca/lumen-assinatura-principal.svg" alt="Lumen"><span class="brand-club">Lumen Posto Club</span></div>
+    <h1>Posto em Dia</h1>
+    <div class="subtitle">O Semanário do Revendedor de Combustíveis</div>
+    <div class="meta">
+      <span class="edicao">Edição 52</span>
+      <span>19 a 25 / Dez / 2026</span>
+    </div>
+  </div>
+
+  <!-- EM 30 SEGUNDOS -->
+  <div class="resumo30">
+    <div class="resumo30-titulo">Em 30 segundos</div>
+    <ul>
+      <li><strong>Petrobras ganha fôlego:</strong> a estatal prorrogou até 30/jun/2027 o prazo para fechar a conta da política de preços de 2026 — não muda nada na bomba agora, mas adia a decisão sobre o reajuste.</li>
+      <li><strong>Dois benefícios vencendo juntos:</strong> a subvenção de R$2,12/L ao diesel vence no domingo (27/dez) e a isenção federal da gasolina (R$0,89/L) acaba na quinta (31/dez) — nenhuma prorrogação localizada até o fechamento desta edição.</li>
+      <li><strong>ANP apertou o cerco:</strong> fiscalizou postos em 15 unidades da federação entre 14 e 18/dez e apreendeu 17 mil litros de combustível no Rio — mas não pode mais multar por preço abusivo.</li>
+    </ul>
+  </div>
+
+  <!-- INDICADORES FINANCEIROS -->
+  <div class="section-header">Indicadores Financeiros</div>
+  <div class="indic-wrap">
+    <div class="indic-block">
+      <div class="indic-block-title">Petróleo &amp; Energia</div>
+      <div class="indic-grid">
+        <div class="indic">
+          <div class="indic-name">Brent (USD/barril)</div>
+          <div class="indic-row">
+            <div class="indic-value">US$ 90,80</div>
+            <div class="indic-var up">+0,2% (ajuste quinta, 24/dez; bolsas de petróleo fechadas na sexta de Natal)</div>
+          </div>
+          <div class="indic-source">Painel diário Lumen (ajuste 24/dez)</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">WTI (USD/barril)</div>
+          <div class="indic-row">
+            <div class="indic-value">US$ 80,93</div>
+            <div class="indic-var down">-0,4% (ajuste quinta, 24/dez)</div>
+          </div>
+          <div class="indic-source">Painel diário Lumen (ajuste 24/dez)</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Diesel NY (Heating Oil)</div>
+          <div class="indic-row">
+            <div class="indic-value">US$ 3,160/gal</div>
+            <div class="indic-var down">-3,8% → equiv. R$ 4,74/L (ajuste 24/dez)</div>
+          </div>
+          <div class="indic-source">Painel diário Lumen (ajuste 24/dez)</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Gasolina RBOB (NY)</div>
+          <div class="indic-row">
+            <div class="indic-value">US$ 2,418/gal</div>
+            <div class="indic-var down">-2,4% → equiv. R$ 3,63/L (ajuste 24/dez)</div>
+          </div>
+          <div class="indic-source">Painel diário Lumen (ajuste 24/dez)</div>
+        </div>
+      </div>
+    </div>
+    <div class="indic-block">
+      <div class="indic-block-title">Moedas</div>
+      <div class="indic-grid">
+        <div class="indic">
+          <div class="indic-name">USD/BRL</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 5,6779</div>
+            <div class="indic-var up">+0,4% dia · -0,05% semana · +2,3% mês (PTAX 24/dez)</div>
+          </div>
+          <div class="indic-source">Banco Central/PTAX (24/dez)</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">EUR/BRL</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 6,0765</div>
+            <div class="indic-var up">+0,7% (PTAX 24/dez)</div>
+          </div>
+          <div class="indic-source">Banco Central/PTAX (24/dez)</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">DXY (Dollar Index)</div>
+          <div class="indic-row">
+            <div class="indic-value">106,06</div>
+            <div class="indic-var down">-0,2% (24/dez)</div>
+          </div>
+          <div class="indic-source">Painel diário Lumen (24/dez)</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Bitcoin (USD)</div>
+          <div class="indic-row">
+            <div class="indic-value">US$ 49.447</div>
+            <div class="indic-var up">+2,3% (24h, sexta 25/dez)</div>
+          </div>
+          <div class="indic-source">CoinGecko (25/dez)</div>
+        </div>
+      </div>
+    </div>
+    <div class="indic-block">
+      <div class="indic-block-title">Bolsas</div>
+      <div class="indic-grid">
+        <div class="indic">
+          <div class="indic-name">Ibovespa</div>
+          <div class="indic-row">
+            <div class="indic-value">166.987 pts</div>
+            <div class="indic-var up">+0,6% (fech. oficial quarta, 23/dez); semana +1,17%</div>
+          </div>
+          <div class="indic-source">Brasil61/B3 (fech. 23/dez)</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Dow Jones</div>
+          <div class="indic-row">
+            <div class="indic-value">50.539 pts</div>
+            <div class="indic-var up">em alta (fech. quinta, 24/dez)</div>
+          </div>
+          <div class="indic-source">Painel diário Lumen (24/dez)</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">S&amp;P 500</div>
+          <div class="indic-row">
+            <div class="indic-value">7.431 pts</div>
+            <div class="indic-var up">em alta (fech. quinta, 24/dez)</div>
+          </div>
+          <div class="indic-source">Painel diário Lumen (24/dez)</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Nasdaq Composite</div>
+          <div class="indic-row">
+            <div class="indic-value">25.187 pts</div>
+            <div class="indic-var up">em alta (fech. quinta, 24/dez)</div>
+          </div>
+          <div class="indic-source">Painel diário Lumen (24/dez)</div>
+        </div>
+        <div class="indic indic-full">
+          <div class="indic-name">PETR4 · PETR3</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 41,04 · R$ 46,35</div>
+            <div class="indic-var up">+0,6% · +0,2% (fech. quarta, 23/dez)</div>
+          </div>
+          <div class="indic-source">Painel diário Lumen (fech. 23/dez)</div>
+        </div>
+      </div>
+    </div>
+    <div class="indic-block">
+      <div class="indic-block-title">Juros &amp; Inflação</div>
+      <div class="indic-grid">
+        <div class="indic">
+          <div class="indic-name">Selic</div>
+          <div class="indic-row">
+            <div class="indic-value">13,75% a.a.</div>
+            <div class="indic-var neutral">mantida em 09/dez; próxima decisão do Copom em 26-27/jan/2027</div>
+          </div>
+          <div class="indic-source">Banco Central/Copom (decisão de 09/dez)</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Fed Funds</div>
+          <div class="indic-row">
+            <div class="indic-value">4,00% – 4,25%</div>
+            <div class="indic-var neutral">sem reunião do FOMC nesta semana; decisão de 09/dez mantida</div>
+          </div>
+          <div class="indic-source">Federal Reserve/FOMC (decisão de 09/dez)</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Treasury 10 anos</div>
+          <div class="indic-row">
+            <div class="indic-value">5,03% a.a.</div>
+            <div class="indic-var neutral">estável (24/dez)</div>
+          </div>
+          <div class="indic-source">Painel diário Lumen (24/dez)</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">IPCA 12 meses</div>
+          <div class="indic-row">
+            <div class="indic-value">4,82%</div>
+            <div class="indic-var neutral">ref. novembro/2026</div>
+          </div>
+          <div class="indic-source">IBGE (ref. nov/2026)</div>
+        </div>
+        <div class="indic indic-full">
+          <div class="indic-name">Focus — projeções para 2026</div>
+          <div class="indic-row">
+            <div class="indic-value">IPCA 5,20% · Selic 13,75% · dólar R$5,68</div>
+            <div class="indic-var neutral">boletim de 09/dez, sem edição nova até o fechamento desta edição</div>
+          </div>
+          <div class="indic-source">Banco Central/Boletim Focus (09/dez)</div>
+        </div>
+      </div>
+    </div>
+    <div class="indic-block">
+      <div class="indic-block-title">Preço na Bomba (ANP)</div>
+      <div class="indic-grid">
+        <div class="indic">
+          <div class="indic-name">Gasolina C (média Brasil)</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 6,45/L</div>
+            <div class="indic-var down">-0,15% (semana 13-19/dez)</div>
+          </div>
+          <div class="indic-source">ANP, síntese semanal (13-19/dez)</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Etanol Hidratado (média Brasil)</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 4,38/L</div>
+            <div class="indic-var up">+0,23% (semana 13-19/dez)</div>
+          </div>
+          <div class="indic-source">ANP, síntese semanal (13-19/dez)</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Diesel S-10 (média Brasil)</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 7,05/L</div>
+            <div class="indic-var down">-0,84% (semana 13-19/dez)</div>
+          </div>
+          <div class="indic-source">ANP, síntese semanal (13-19/dez)</div>
+        </div>
+        <div class="indic indic-full">
+          <div class="indic-name">Diesel comum (S-500, média Brasil)</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 6,80/L</div>
+            <div class="indic-var down">-1,02% (semana 13-19/dez)</div>
+          </div>
+          <div class="indic-source">ANP, síntese semanal (13-19/dez)</div>
+        </div>
+        <div class="indic indic-full">
+          <div class="indic-name">GLP P-13 (média Brasil)</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 116,06/13kg</div>
+            <div class="indic-var up">+0,38% (semana 13-19/dez)</div>
+          </div>
+          <div class="indic-source">ANP, síntese semanal (13-19/dez) — mesma leitura da edição anterior; a ANP ainda não publicou a semana seguinte (20-26/dez) até o fechamento desta edição</div>
+        </div>
+      </div>
+    </div>
+    <div class="indic-block">
+      <div class="indic-block-title">Usina (CEPEA/ESALQ)</div>
+      <div class="indic-grid">
+        <div class="indic">
+          <div class="indic-name">Etanol Hidratado SP</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 3,1175/L</div>
+            <div class="indic-var up">+1,81% (semana 21-23/dez)</div>
+          </div>
+          <div class="indic-source">CEPEA/ESALQ, via painel diário Lumen (21-23/dez)</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Etanol Anidro SP</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 3,5685/L</div>
+            <div class="indic-var down">-0,61% (semana 21-23/dez)</div>
+          </div>
+          <div class="indic-source">CEPEA/ESALQ, via painel diário Lumen (21-23/dez)</div>
+        </div>
+      </div>
+    </div>
+    <div class="indic-block">
+      <div class="indic-block-title">Defasagem Petrobras (Abicom)</div>
+      <div class="indic-grid">
+        <div class="indic">
+          <div class="indic-name">Diesel</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 2,02/L (62%)</div>
+            <div class="indic-var neutral">abaixo da paridade de importação</div>
+          </div>
+          <div class="indic-source">Abicom, via painel diário Lumen (23/dez)</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Gasolina</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 0,37/L (12%)</div>
+            <div class="indic-var neutral">abaixo da paridade de importação</div>
+          </div>
+          <div class="indic-source">Abicom, via painel diário Lumen (23/dez)</div>
+        </div>
+        <div class="indic indic-full">
+          <div class="indic-name">Subvenção diesel</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 2,12/L</div>
+            <div class="indic-var neutral">já descontada no preço Petrobras; vence domingo (27/dez)</div>
+          </div>
+          <div class="indic-source">Ministério da Fazenda, via painel diário Lumen (23/dez)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5 MANCHETES -->
+  <div class="section-header">As 5 Manchetes da Semana</div>
+  <div class="manchetes-wrap">
+    <div class="manchete">
+      <div class="manchete-num">1</div>
+      <div class="manchete-body">
+        <div class="manchete-title">Petrobras prorroga até 30/jun/2027 o prazo para fechar a conta da política de preços de 2026; não há mudança imediata no diesel nem na gasolina</div>
+        <div class="manchete-summary">Em fato relevante de terça (22/dez), a Petrobras estendeu, em caráter excepcional e temporário, o período de apuração da sua estratégia comercial de 2026 para diesel e gasolina — que terminaria em dezembro — até 30 de junho de 2027. A companhia cita o choque extraordinário nos preços do petróleo e derivados ao longo do ano e riscos geopolíticos persistentes; não há alteração nos preços de refinaria, com diesel S-10 em R$3,35/L (207 dias sem reajuste) e gasolina A em R$3,09/L (106 dias).</div>
+      </div>
+    </div>
+    <div class="manchete">
+      <div class="manchete-num">2</div>
+      <div class="manchete-body">
+        <div class="manchete-title">ANP fiscaliza postos em 15 unidades da federação entre 14 e 18/dez, apreende 17 mil litros de combustível no Rio, mas perdeu o poder de multar por preço abusivo</div>
+        <div class="manchete-summary">A ANP vistoriou postos, distribuidoras e TRRs em 14 estados e no Distrito Federal na semana de 14 a 18 de dezembro. No Rio de Janeiro, 31 postos foram inspecionados, com 3 autuações, 3 interdições e apreensão de cerca de 17 mil litros de combustível automotivo e 2 mil litros de óleo lubrificante usado; em São Paulo, 54 postos foram vistoriados. Desde o fim da vigência da MP 1.340/2026, a agência não tem mais competência legal para autuar por preço abusivo — casos suspeitos agora são encaminhados aos órgãos de defesa do consumidor.</div>
+      </div>
+    </div>
+    <div class="manchete">
+      <div class="manchete-num">3</div>
+      <div class="manchete-body">
+        <div class="manchete-title">Subvenção de R$2,12/L ao diesel vence domingo (27/dez) e isenção federal da gasolina de R$0,89/L acaba quinta (31/dez), sem prorrogação localizada</div>
+        <div class="manchete-summary">A subvenção de R$2,12 por litro ao diesel rodoviário, renovada pela última vez em 26/11 por 30 dias, vence no domingo, 27 de dezembro, e ainda não há prorrogação localizada até o fechamento desta edição. A isenção federal de PIS/Cofins e Cide sobre a gasolina A, de R$0,89/L, prorrogada em 10/12 pelo Decreto 13.200, vale até quinta-feira, 31 de dezembro — mesma data, segundo o próprio governo, em que vence sem renovação anunciada até agora.</div>
+      </div>
+    </div>
+    <div class="manchete">
+      <div class="manchete-num">4</div>
+      <div class="manchete-body">
+        <div class="manchete-title">Ibovespa fecha quarta (23/dez), véspera do feriado estendido de Natal, aos 166.987 pontos, alta semanal de 1,17%; bolsas e petróleo não negociam na quinta e na sexta</div>
+        <div class="manchete-summary">O Ibovespa encerrou o pregão de quarta-feira, 23 de dezembro — o último antes do feriado prolongado de Natal —, aos 166.987 pontos, alta de 0,63% no dia e de 1,17% na semana, com PETR4 e PETR3 em alta de 0,6% e 0,2%. B3, bolsas americanas e as praças de petróleo (ICE, NYMEX) não abriram na quinta (24/dez) nem na sexta (25/dez); a retomada dos negócios está prevista para segunda-feira, 28 de dezembro.</div>
+      </div>
+    </div>
+    <div class="manchete">
+      <div class="manchete-num">5</div>
+      <div class="manchete-body">
+        <div class="manchete-title">Brent fecha quinta (24/dez) a US$90,80, consolidado acima de US$90 desde a disparada de 17/dez; derivados em Nova York recuam e apertam a margem de refino</div>
+        <div class="manchete-summary">O Brent encerrou o último pregão antes do Natal, quinta-feira (24/dez), a US$90,80 por barril, mantendo o patamar acima de US$90 desde a alta de 4% registrada em 17 de dezembro, por ataques a petroleiros no Estreito de Ormuz. No mesmo pregão, os derivados negociados em Nova York caíram mais forte que o petróleo bruto: o diesel (heating oil) recuou 3,8% e a gasolina (RBOB) 2,4%, movimento que reduz a margem teórica de refino e tende a aliviar — não a aumentar — a pressão sobre a defasagem da Abicom na próxima leitura.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MERCADO DE COMBUSTÍVEIS -->
+  <div class="section-header">Mercado de Combustíveis</div>
+    <div class="article">
+    <div class="article-headline">Petrobras prorroga até junho de 2027 o prazo para fechar a conta de 2026 do diesel e da gasolina; defasagem da Abicom seguia em 62% e 12% na véspera do Natal</div>
+    <div class="article-deck">Fato relevante de terça (22/dez) não muda preço na refinaria agora, mas adia a decisão sobre se o ano fecha com reajuste; ANP (semana 13-19/dez) ainda mostra gasolina e diesel em queda, sem repasse do choque do Oriente Médio</div>
+    <div class="article-body">
+      <p>A <strong>Petrobras</strong> informou em fato relevante de terça-feira (22/dez) que prorrogou, em caráter excepcional e temporário, o período de apuração da sua estratégia comercial de 2026 para diesel e gasolina — que terminaria em dezembro — até <strong>30 de junho de 2027</strong>. A companhia atribui a decisão ao choque extraordinário nos preços do petróleo e derivados ao longo do ano e a riscos geopolíticos persistentes, e reforça que a apuração regular de 2027 segue inalterada, com médias mensais de janeiro a dezembro para cada derivado. Não há mudança nos preços de refinaria: diesel S-10 segue em <strong>R$3,35/L</strong>, há 207 dias sem reajuste, e gasolina A em <strong>R$3,09/L</strong>, há 106 dias.</p>
+      <p>Na ponta da Abicom, a leitura de quarta (23/dez) mantinha o diesel <strong>R$2,02/L abaixo</strong> da paridade de importação (62%) e a gasolina <strong>R$0,37/L abaixo</strong> (12%) — defasagens estáveis frente à semana anterior, mesmo com o Brent perto de US$90. Já a última síntese semanal da ANP, referente a 13-19 de dezembro (a ANP ainda não publicou a semana seguinte até o fechamento desta edição), mostrou a <strong>gasolina C</strong> em queda de 0,15%, a R$6,45/L, e o <strong>diesel S-10</strong> caindo 0,84%, a R$7,05/L, enquanto o <strong>etanol hidratado</strong> subiu 0,23%, a R$4,38/L, e o <strong>GLP</strong> avançou 0,38%, a R$116,06 o botijão de 13kg.</p>
+      <p>Para o revendedor, a prorrogação do prazo de apuração é, na prática, um adiamento: a Petrobras ganha até meados de 2027 para decidir se fecha a conta de 2026 com reajuste ou não, sem precisar mexer em preço agora. <strong>Não trate o silêncio da refinaria como sinal de preço parado até junho</strong> — a defasagem da Abicom é o indicador que se move primeiro, e ela reage ao Brent e ao câmbio todo dia, independentemente do prazo de apuração anual.</p>
+    </div>
+    <div class="article-opiniao"><span class="opiniao-label">Análise do editor</span><p>Prazo esticado não é preço represado — é opção em aberto. A Petrobras comprou tempo para decidir com mais dados, mas isso não tira a defasagem diária da conta: quem só olha a tabela oficial da estatal uma vez por mês segue sem o retrato real do custo de reposição.</p></div>
+  </div>
+
+  <!-- POLÍTICA (notícia quente) -->
+  <div class="section-header">Política &middot; Quente</div>
+    <div class="article">
+    <div class="article-headline">Subvenção de R$2,12/L ao diesel vence domingo (27/dez) e isenção federal da gasolina de R$0,89/L acaba quinta (31/dez), sem prorrogação anunciada até o fechamento desta edição</div>
+    <div class="article-deck">Os dois benefícios fiscais que mais pesam no preço de bomba vencem na mesma semana; histórico recente é de renovações em ciclos de 30 dias, mas nenhuma delas foi confirmada com antecedência</div>
+    <div class="article-body">
+      <p>A <strong>subvenção de R$2,12 por litro</strong> ao diesel rodoviário, concedida a produtores e importadores habilitados com base na Medida Provisória do diesel, foi renovada pela última vez em 26 de novembro por mais 30 dias — o que leva o vencimento para <strong>domingo, 27 de dezembro</strong>. Até o fechamento desta edição, não há portaria publicada confirmando uma nova prorrogação, embora o histórico de 2026 seja de renovações mensais sucessivas desde pelo menos julho.</p>
+      <p>A <strong>isenção federal de PIS/Pasep, Cofins e Cide sobre a gasolina A</strong>, de R$0,89 por litro — R$0,79 da desoneração de PIS/Cofins e R$0,10 da Cide —, foi prorrogada pelo Decreto 13.200, publicado em 10 de dezembro, até <strong>quinta-feira, 31 de dezembro</strong>. A desoneração já valia; a prorrogação evita uma alta no preço antes do câmbio e da refinaria, não representa um desconto adicional. A Fazenda estima o custo fiscal da medida em R$2,44 bilhões.</p>
+      <p>Para o posto, a combinação dos dois vencimentos na mesma semana de virada de ano é o ponto de maior risco de preço do calendário de dezembro: se qualquer um dos dois benefícios não for renovado a tempo, o efeito aparece direto na tabela de repasse, sem o aviso prévio que uma mudança na refinaria costuma dar. <strong>Acompanhe o Diário Oficial da União entre 27 e 31 de dezembro</strong> e não planeje a reposição de estoque de janeiro assumindo que os dois benefícios continuam automaticamente — nenhuma das duas prorrogações é automática por lei.</p>
+    </div>
+    <div class="article-opiniao"><span class="opiniao-label">Análise do editor</span><p>Dois benefícios fiscais vencendo na mesma semana, sem renovação confirmada, é o tipo de risco que o mercado tende a ignorar até o dia em que ele se materializa. Melhor tratar os dois como "vencidos até prova em contrário" do que assumir a renovação de novembro como garantia.</p></div>
+  </div>
+
+  <!-- ECONOMIA BRASIL -->
+  <div class="section-header">Economia · Brasil</div>
+    <div class="article">
+    <div class="article-headline">Ibovespa fecha quarta (23/dez), véspera do feriado estendido, aos 166.987 pontos, com alta semanal de 1,17%; Selic segue em 13,75% sem reunião do Copom até janeiro</div>
+    <div class="article-deck">Índice oscila na semana — alta de 1,41% na segunda, queda de 0,86% na terça, alta de 0,63% na quarta —, puxado por bancos, Petrobras e Vale; dólar recua a R$5,65-5,68 com liquidez reduzida pelo feriado</div>
+    <div class="article-body">
+      <p>O <strong>Ibovespa</strong> fechou o último pregão antes do Natal, quarta-feira (23/dez), aos <strong>166.987 pontos</strong>, alta de 0,63% no dia e de 1,17% na semana, em um movimento de três dias distintos: alta de 1,41% na segunda (21/dez), queda de 0,86% na terça (22/dez) e nova alta de 0,63% na quarta, com <strong>PETR4</strong> e <strong>PETR3</strong> subindo 0,6% e 0,2%, respectivamente. O giro financeiro ficou abaixo do normal, em dia de liquidez reduzida pela proximidade do feriado prolongado — padrão típico da última semana útil antes do Natal.</p>
+      <p>No câmbio, o <strong>dólar</strong> fechou a quarta-feira (23/dez) em queda, acumulando recuo na semana, com a PTAX de quinta (24/dez) em <strong>R$5,6779</strong> — variação de -0,05% na semana e +2,3% no mês. A <strong>Selic</strong> segue em 13,75% ao ano, decisão de 9 de dezembro sem nova reunião do Copom até 26-27 de janeiro de 2027, e o <strong>IPCA</strong> acumulado em 12 meses está em 4,82% (referência novembro/2026, IBGE). O Boletim Focus de 9 de dezembro, ainda sem atualização até o fechamento desta edição, projeta IPCA de 5,20% para o fim de 2026 e dólar a R$5,68.</p>
+      <p>Para o posto, a semana de bolsa e câmbio parados por feriado não altera o quadro operacional: a referência de custo de reposição continua sendo a tabela diária da Abicom, não o fechamento da bolsa. <strong>Use a pausa do feriado para revisar o fluxo de caixa de fim de ano</strong> — com B3 e bolsas de petróleo fechadas até segunda (28/dez), qualquer decisão de preço nos próximos dias vai se basear em dados de quinta (24/dez), sem atualização intradiária até a reabertura.</p>
+    </div>
+  </div>
+
+  <!-- ECONOMIA INTERNACIONAL -->
+  <div class="section-header">Economia · Internacional</div>
+    <div class="article">
+    <div class="article-headline">Brent fecha quinta (24/dez) a US$90,80, consolidado acima de US$90 desde a disparada de 17/dez; derivados em Nova York caem mais forte que o petróleo bruto</div>
+    <div class="article-deck">Mercados de petróleo não negociam na sexta de Natal; diesel (heating oil) recua 3,8% e gasolina (RBOB) 2,4% no último pregão da semana, movimento que aperta a margem de refino no exterior</div>
+    <div class="article-body">
+      <p>O <strong>Brent</strong> fechou o último pregão da semana, quinta-feira (24/dez), a <strong>US$90,80</strong> por barril, alta de 0,2% sobre o ajuste de quarta (23/dez) — patamar que o contrato vem sustentando desde a disparada de 4% registrada em 17 de dezembro, quando uma onda de ataques a petroleiros no Estreito de Ormuz elevou o preço a US$89,66. O <strong>WTI</strong> fechou o mesmo pregão em queda de 0,4%, a US$80,93. Com o Natal, ICE e NYMEX não abriram na sexta (25/dez); a próxima referência de mercado só sai na reabertura de segunda-feira (28/dez).</p>
+      <p>O sinal mais relevante do pregão de quinta não veio do petróleo bruto, e sim dos derivados: o <strong>diesel</strong> negociado em Nova York (heating oil) caiu 3,8%, para US$3,160/gal — equivalente a R$4,74/L —, e a <strong>gasolina</strong> (RBOB) recuou 2,4%, para US$2,418/gal, equivalente a R$3,63/L. Quando o derivado cai mais rápido que o petróleo bruto, a margem teórica de refino se estreita — o oposto do que ocorreu em 17 e 18 de dezembro, quando a defasagem da Abicom chegou a dobrar em um dia por conta do choque geopolítico.</p>
+      <p>Para o posto, a leitura prática é de uma semana de acomodação, não de novo choque: o Brent parou de subir, e os derivados que entram direto na conta da Abicom caíram mais que o petróleo bruto. <strong>Não espere reajuste de refinaria motivado pelo exterior na próxima leitura da Abicom</strong> — se o movimento de Nova York se confirmar na tabela de defasagem, a tendência de curto prazo é de estabilidade ou leve alívio, não de pressão adicional.</p>
+    </div>
+  </div>
+
+  <!-- VAREJO -->
+  <div class="section-header">Varejo</div>
+    <div class="article">
+    <div class="article-headline">CNC mantém projeção de R$103,7 bi em vendas de Natal, alta real de só 0,4%, na última semana antes da data; e-commerce deve crescer 24,3%</div>
+    <div class="article-deck">Entidade ainda não divulgou resultado fechado até o encerramento desta edição; famílias seguem endividadas e emprego temporário recua ante 2025, sinal de consumidor cauteloso na reta final do ano</div>
+    <div class="article-body">
+      <p>A <strong>CNC</strong> mantinha, até o fechamento desta edição, a projeção de <strong>R$103,7 bilhões</strong> em vendas de Natal neste ano — alta real de apenas 0,4% sobre 2025, a mais baixa para a data em anos recentes, mesmo em termos nominais superando qualquer Natal anterior. A entidade projeta 103,3 mil contratações temporárias no período, abaixo das 104,8 mil do ano passado, e estima o comércio eletrônico em R$33,34 bilhões na data, alta de 24,3% — com o tíquete médio em queda, segundo pesquisas do setor.</p>
+      <p>O pano de fundo de crédito segue apertado: em setembro, 81,7% das famílias brasileiras estavam endividadas, primeira queda do indicador da Peic/CNC ao longo de 2026, mas ainda em patamar elevado, vindo de 82% em agosto. O resultado fechado da data — que depende de levantamentos como o PMC do IBGE e índices de varejo eletrônico — só deve ficar disponível nas primeiras semanas de janeiro.</p>
+      <p>Para o revendedor de combustíveis — fora do radar direto do varejo de Natal, mas sensível ao humor geral de consumo —, o recado segue de cautela: crescimento real de 0,4%, menos vagas temporárias e famílias ainda endividadas não compõem o cenário de um consumidor com fôlego extra para gastar na loja de conveniência do posto. <strong>Mantenha o planejamento de estoque de conveniência de fim de ano conservador</strong> até que o resultado fechado da CNC confirme (ou não) a projeção de alta real marginal.</p>
+    </div>
+  </div>
+
+  <!-- AUTOMOTIVO -->
+  <div class="section-header">Automotivo</div>
+    <div class="article">
+    <div class="article-headline">Elétricos somam 559 mil emplacamentos de janeiro a novembro, alta de 207,7% nos 100% elétricos; redução do IPI para veículos vale só até 31/dez, sem certeza para 2027</div>
+    <div class="article-deck">BYD lidera ranking parcial de dezembro com o Dolphin Mini; continuidade do incentivo fiscal aos elétricos em 2027 depende de norma ainda não publicada, ponto de atenção para a demanda de combustível no ano que vem</div>
+    <div class="article-body">
+      <p>O mercado brasileiro de veículos eletrificados somou <strong>559.170 unidades</strong> emplacadas entre janeiro e novembro de 2026, segundo a Fenabrave — 349.203 híbridos e 209.967 elétricos a bateria nos onze primeiros meses do ano. Os carros 100% elétricos cresceram <strong>207,7%</strong> no acumulado do período ante o mesmo intervalo de 2025, um ritmo de expansão que segue muito acima do mercado total de veículos novos, ainda dominado por motorização a combustão e flex.</p>
+      <p>No ranking parcial de dezembro (até o dia 19, sem o fechamento do mês), o <strong>BYD Dolphin Mini</strong> lidera com 5.513 unidades, seguido pelo BYD Dolphin (2.873) e pelo GWM Ora 5 (1.989), que ultrapassou o Geely EX2 (1.836) no mesmo recorte. A <strong>redução do IPI</strong> para veículos eletrificados tem vigência confirmada apenas até <strong>31 de dezembro de 2026</strong>; a continuidade do incentivo em 2027 depende de norma que ainda não foi publicada até o fechamento desta edição.</p>
+      <p>Para o posto, o crescimento acelerado da frota eletrificada — ainda pequeno em volume absoluto, mas em expansão de três dígitos ano a ano — é um sinal de médio prazo para acompanhar, não um efeito imediato na bomba: a frota nacional de veículos a combustão e flex segue, de longe, majoritária. <strong>Monitore a decisão sobre o IPI de elétricos para 2027</strong> — uma eventual prorrogação do incentivo tende a acelerar ainda mais a migração de frota nos próximos anos, com efeito direto e gradual sobre o volume de gasolina e etanol vendido no posto.</p>
+    </div>
+  </div>
+
+  <!-- VERIMO SEGUROS -->
+  <div class="verimo">
+    <div class="verimo-kicker">Benefício do Clube</div>
+    <div class="verimo-title">Seguros Verimo — Economia média de 25%</div>
+    <p>Acesso a <strong>todas as seguradoras</strong> via plataforma Verimo (Ramsés é franqueado). Cotação comparativa para qualquer apólice — pessoal, do posto, da família, dos funcionários.</p>
+    <p class="ramos">Auto · Patrimonial · Vida · Frota · RC Ambiental · RC Geral · Lucros Cessantes · Saúde &amp; Odonto · Vida em Grupo</p>
+    <span class="savings">25% de economia média</span>
+    <p>Apólice vencendo? Envie para análise:</p>
+    <a href="https://wa.me/5565992657008" class="cta">(65) 99265-7008</a>
+  </div>
+
+  <!-- LUMEN POSTO CLUB -->
+  <div class="cta-club">
+    <div class="kicker">Lumen Posto Club</div>
+    <div class="title">Inteligência semanal pro revendedor de combustíveis</div>
+    <div class="sub">Newsletter semanal, painel diário de cotações, comunidade de revendedores e as análises do Ramsés sobre o mercado de combustíveis no Brasil.</div>
+    <div class="links">
+      <div class="link-row">
+        <span class="lbl">Site</span>
+        <a href="https://lumenpostoclub.com.br" class="val">lumenpostoclub.com.br</a>
+      </div>
+      <div class="link-row">
+        <span class="lbl">Instagram</span>
+        <a href="https://instagram.com/eusouramses" class="val">@eusouramses</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- COLOFON -->
+  <div class="colofon">
+    <div class="brand">Lumen Posto Club</div>
+    <div class="tagline">Inteligência semanal para o revendedor de combustíveis</div>
+    <div class="fontes">
+      <strong>Fontes consultadas nesta edição</strong>
+      Painel diário Lumen Posto Club / fechamento de sexta (25/dez/2026) e painel de quinta (24/dez/2026) — Brent, WTI, diesel e gasolina de Nova York, dólar, euro, DXY, Ibovespa, Dow Jones, S&amp;P 500, Nasdaq, PETR3/PETR4; Banco Central/PTAX (24/dez) — dólar e euro; Banco Central/Copom (decisão 09/dez) — Selic; Federal Reserve/FOMC (decisão 09/dez) — Fed Funds; Banco Central/Boletim Focus (09/dez) — projeções 2026; IBGE — IPCA 12 meses (ref. nov/2026); ANP — síntese semanal (semana 13-19/dez/2026, gasolina C, etanol hidratado, diesel S-10, diesel S-500 e GLP P-13); CEPEA/ESALQ, via painel diário Lumen — etanol produtor SP (semana 21-23/dez/2026); Abicom e Ministério da Fazenda, via painel diário Lumen — defasagem e subvenção do diesel (23/dez/2026); CoinGecko — Bitcoin (25/dez/2026); O Povo/Agência Estado — fato relevante da Petrobras sobre prazo de apuração da política de preços (22/dez/2026); Click Petróleo e Gás — balanço de fiscalização da ANP em 15 unidades da federação (14 a 18/dez/2026); Paraíba Business, CUT, Money Times, SpaceMoney — desoneração federal da gasolina (Decreto 13.200, 10/dez/2026) e subvenção do diesel; Brasil61, InvestAlk/BB, Correio Braziliense — fechamento do Ibovespa e do dólar na semana (21-24/dez/2026); Viva, Gironews, NC News — projeção de Natal da CNC (R$103,7 bi); Webmotors, Fenabrave — ranking de elétricos de dezembro e acumulado eletrificado de 2026.
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

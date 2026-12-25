@@ -1,0 +1,12 @@
+{
+  "edicao": 52,
+  "periodo": "19 a 25 / Dez / 2026",
+  "friday": "2026-12-25",
+  "generated_at": "2026-12-25T20:10:00.000Z",
+  "fontes": "Painel diário Lumen Posto Club / fechamento de sexta (25/dez/2026) e painel de quinta (24/dez/2026) — Brent, WTI, diesel e gasolina de Nova York, dólar, euro, DXY, Ibovespa, Dow Jones, S&P 500, Nasdaq, PETR3/PETR4; Banco Central/PTAX (24/dez) — dólar e euro; Banco Central/Copom (decisão 09/dez) — Selic; Federal Reserve/FOMC (decisão 09/dez) — Fed Funds; Banco Central/Boletim Focus (09/dez) — projeções 2026; IBGE — IPCA 12 meses (ref. nov/2026); ANP — síntese semanal oficial (xlsx 'semanal-brasil-desde-2013', semana 13-19/dez/2026, gasolina C, etanol hidratado, diesel S-10, diesel S-500 e GLP P-13 — mesma leitura publicada na edição 51, pois a ANP ainda não divulgou a semana 20-26/dez até o fechamento desta edição); CEPEA/ESALQ, via painel diário Lumen — etanol produtor SP (semana 21-23/dez/2026); Abicom e Ministério da Fazenda, via painel diário Lumen — defasagem e subvenção do diesel (23/dez/2026); CoinGecko — Bitcoin (25/dez/2026); O Povo/Agência Estado — fato relevante da Petrobras sobre prazo de apuração da política de preços (22/dez/2026); Click Petróleo e Gás — balanço de fiscalização da ANP em 15 unidades da federação (14 a 18/dez/2026); Paraíba Business, CUT, Money Times, SpaceMoney — desoneração federal da gasolina (Decreto 13.200, 10/dez/2026) e subvenção do diesel; Brasil61, InvestAlk/BB, Correio Braziliense — fechamento do Ibovespa e do dólar na semana (21-24/dez/2026); Viva, Gironews, NC News — projeção de Natal da CNC (R$103,7 bi); Webmotors, Fenabrave — ranking de elétricos de dezembro e acumulado eletrificado de 2026.",
+  "indicadores_blocks": 7,
+  "manchetes_count": 5,
+  "has_pending_data": false,
+  "generated_by": "manual (Claude, sem chamada à API Anthropic) — gerador antigo scripts/gerar-newsletter.mjs descontinuado",
+  "observacao": "Semana de Natal: B3, Wall Street e bolsas de petróleo fechadas na quinta (24/dez) e sexta (25/dez); indicadores de bolsa/câmbio usam o último fechamento disponível (quarta 23/dez ou PTAX de 24/dez). ANP (bomba) repete a semana 13-19/dez da edição anterior por ausência de síntese mais recente publicada — não é duplicidade editorial, é a leitura oficial mais atual disponível, sinalizada no texto e na fonte."
+}
