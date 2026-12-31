@@ -1,0 +1,12 @@
+{
+  "tipo": "mensal",
+  "periodo": "01 a 31 / Dez / 2026",
+  "inicio": "2026-12-01",
+  "fim": "2026-12-31",
+  "generated_at": "2026-12-31T00:00:00.000Z",
+  "fontes": "Painel diário Lumen Posto Club / fechamentos e painéis de 01, 02, 03, 07, 08, 09, 10, 11, 14, 15, 16, 17, 18, 21, 22, 23, 24, 25, 28, 29, 30 e 31 de dezembro de 2026 — Brent, WTI, diesel e gasolina de Nova York, dólar, euro, DXY, Ibovespa, Dow Jones, S&P 500, Nasdaq, PETR3/PETR4, Selic, Fed Funds, Treasury de 10 anos, IPCA 12 meses, Petrobras (diesel S-10 e gasolina A), Abicom (defasagem e subvenção do diesel), ANP (bomba) e CEPEA/ESALQ (usina); ANP — série oficial semanal 'semanal-brasil-desde-2013' (gasolina C, etanol hidratado, diesel S-10 e diesel S-500, semanas de 30/nov, 07/dez, 14/dez e 21/dez/2026); Banco Central/Copom — decisão de 09/dez (Selic) e próxima reunião de 26-27/jan/2027; Federal Reserve/FOMC — decisão de 09/dez (Fed Funds); Banco Central/Boletim Focus — edição de 09/dez; IBGE — IPCA 12 meses (ref. out. e nov./2026); Congresso Nacional — Lei Complementar 239/2026 (sanção de 24/11, vigência em dezembro); Confaz — Ato Cotepe/PMPF nº 31/2026 (vigência 1º/dez) e reajuste do ICMS da gasolina para 1º/fev/2027; Petrobras — fato relevante de 22/dez sobre prazo da política de preços de 2026; STF — manutenção da escala 5x2 e jornada de 42h a partir de 16/dez; ANP — fiscalização em 15 unidades da federação (14-18/dez) e consulta pública sobre monitoramento de qualidade (aberta 17/dez, até 31/jan/2027); Senacon — balanço de fiscalização de 2026 (divulgado 07/dez); edições semanais 50 (06-11/dez), 51 (13-18/dez) e 52 (19-25/dez) do próprio Posto em Dia, usadas como registro datado das manchetes e dos dados de Bitcoin do mês.",
+  "indicadores_blocks": 8,
+  "manchetes_count": 10,
+  "has_pending_data": false,
+  "generated_by": "manual (Claude, sem chamada à API Anthropic) — gerador antigo scripts/gerar-newsletter.mjs descontinuado"
+}
