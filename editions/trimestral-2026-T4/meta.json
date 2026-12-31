@@ -1,0 +1,12 @@
+{
+  "tipo": "trimestral",
+  "periodo": "01 Out a 31 Dez / 2026",
+  "inicio": "2026-10-01",
+  "fim": "2026-12-31",
+  "generated_at": "2026-12-31T00:00:00.000Z",
+  "fontes": "ANP — série oficial semanal \"semanal-brasil-desde-2013\" (gasolina C, etanol hidratado, diesel S-10 e diesel S-500, semanas de 28/set a 27/dez/2026); CEPEA/ESALQ — etanol hidratado e anidro SP (leituras de 02/out, 05-09/out e 28-30/dez); Abicom — defasagem e subvenção do diesel e da gasolina (leituras de 28/set, 22/out, 11/nov, 01/dez a 30/dez); Banco Central/Copom — decisões de 04/nov e 09/dez (Selic) e próxima reunião de 26-27/jan/2027; Federal Reserve/FOMC — decisões de 28/out e 09/dez (Fed Funds); Banco Central/Boletim Focus — edições de 28-30/set e 09/dez; IBGE — IPCA-15 de setembro e IPCA 12 meses (ref. nov/2026); TSE — resultado do 2º turno (25/out); B3 — circuit breaker de 26/out; TradingEconomics/InfoMoney/CNN Brasil — Brent, WTI, dólar, euro, DXY, Ibovespa, S&P 500, Nasdaq e Dow Jones (02/out, 09/out, 16/out, 22/out e painel diário Lumen de nov-dez); Congresso Nacional — Lei Complementar 239/2026 (sanção de 24/11); Confaz — PMPF do ICMS em vigor desde 1º/out, Ato Cotepe/PMPF nº 31/2026 (vigência 1º/dez) e reajuste do ICMS da gasolina para 1º/fev/2027; Petrobras — fato relevante de 22/dez sobre prazo da política de preços de 2026; STF — manutenção da escala 5x2 e jornada de 42h a partir de 16/dez; Senacon/ANP — Operação Carga Pesada, MP 1.393/2026 (multa a R$500 milhões) e balanço de fiscalização de 2026; Painel diário Lumen Posto Club — fechamentos e painéis de novembro e dezembro/2026 (node dados-dia.mjs, fechamento-2026-12-31.json, painel-2026-12-31.json, anp-historico.json); edições semanais 40 a 48 e 50 a 52 e a edição mensal de dezembro/2026 do próprio Posto em Dia, usadas como registro datado de manchetes e indicadores do trimestre.",
+  "indicadores_blocks": 9,
+  "manchetes_count": 10,
+  "has_pending_data": false,
+  "generated_by": "manual (Claude, sem chamada à API Anthropic) — gerador antigo scripts/gerar-newsletter.mjs descontinuado"
+}

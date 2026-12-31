@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Posto em Dia | Edição Trimestral — 4º Trimestre de 2026 — Lumen Posto Club</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; background: #f5f0e3; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    color: #111;
+    background: #f5f0e3;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .paper {
+    max-width: 660px;
+    margin: 0 auto;
+    background: #ffffff;
+    box-shadow: 0 0 0 1px #e1d7b8;
+    padding-bottom: 24px;
+  }
+
+  /* ============ MASTHEAD ============ */
+  .masthead {
+    border-bottom: 3px double #0D1B2A;
+    padding: 22px 20px 14px;
+    text-align: center;
+    background: #ffffff;
+  }
+  .masthead .top-rule {
+    border-top: 6px solid #0D1B2A;
+    margin: -22px -20px 16px;
+    box-shadow: 0 3px 0 #E9B44C;
+  }
+  .masthead h1 {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 50px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    line-height: 1;
+    color: #111;
+  }
+  .masthead .subtitle {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: #555;
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+  }
+  .masthead .selo {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 4px 14px;
+    background: #0D1B2A;
+    color: #fff;
+    font-family: Georgia, serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    border: 1px solid #E9B44C;
+  }
+  .masthead .meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid #d0d0d0;
+    font-size: 10px;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+  .masthead .meta .edicao { color: #0D1B2A; font-weight: 800; }
+  .brand-row { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 4px 0 14px; }
+  .brand-logo { height: 30px; width: auto; }
+  .brand-club { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #0D1B2A; font-weight: 700; border-left: 2px solid #E9B44C; padding-left: 12px; }
+
+  /* ============ SECTION HEADER ============ */
+  .section-header {
+    font-family: Georgia, serif;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: #0D1B2A;
+    padding: 0 20px;
+    margin: 28px 0 14px;
+    border-top: 2px solid #E9B44C;
+    padding-top: 10px;
+    break-after: avoid; page-break-after: avoid; break-inside: avoid; page-break-inside: avoid;
+  }
+  .section-header::after {
+    content: "";
+    display: block;
+    border-top: 1px solid #d0d0d0;
+    margin: 8px -20px 0;
+  }
+  .section-sub {
+    padding: 0 20px;
+    margin: -6px 0 16px;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 13px;
+    color: #777;
+  }
+
+  /* ============ INDICADORES (cards empilhados) ============ */
+  .indic-wrap { padding: 0 20px; }
+  .indic-block {
+    margin-bottom: 14px;
+    border: 1px solid #d8d8d8;
+    background: #fbfbf7;
+    break-inside: avoid; page-break-inside: avoid;
+    overflow: hidden;
+  }
+  .indic-block-title {
+    font-family: Georgia, serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #fff;
+    background: #0D1B2A;
+    padding: 6px 10px;
+    font-weight: 700;
+    border-bottom: 3px solid #E9B44C;
+  }
+  .indic-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    break-inside: avoid; page-break-inside: avoid;
+  }
+  .indic {
+    padding: 9px 12px;
+    border-bottom: 1px solid #ecece4;
+    border-right: 1px solid #ecece4;
+    break-inside: avoid; page-break-inside: avoid;
+  }
+  .indic:nth-child(2n) { border-right: none; }
+  .indic-full {
+    grid-column: span 2;
+    border-right: none;
+  }
+  .indic-name {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #555;
+    margin-bottom: 3px;
+    font-weight: 600;
+  }
+  .indic-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .indic-value {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: 800;
+    color: #111;
+    white-space: nowrap;
+  }
+  .indic-full .indic-value { white-space: normal; font-size: 19px; }
+  .indic-var {
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .indic-var.up { color: #c0392b; }
+  .indic-var.up::before { content: "▲ "; color: #c0392b; }
+  .indic-var.down { color: #1e8449; }
+  .indic-var.down::before { content: "▼ "; color: #1e8449; }
+  .indic-var.neutral { font-style: italic; color: #777; }
+  .indic-source {
+    font-size: 10px;
+    color: #777;
+    margin-top: 2px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* ============ MANCHETES ============ */
+  .manchetes-wrap { padding: 0 20px; }
+  .manchete {
+    padding: 20px 0;
+    border-top: 1px solid #e6e6e6;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    break-inside: avoid; page-break-inside: avoid;
+    overflow: hidden;
+  }
+  .manchete:first-child { border-top: none; padding-top: 6px; }
+  .manchete-num {
+    font-family: Georgia, serif;
+    font-size: 40px;
+    font-weight: 900;
+    color: #0D1B2A;
+    line-height: 0.85;
+    min-width: 46px;
+    text-align: center;
+    margin-top: -2px;
+    border-bottom: 3px solid #E9B44C;
+    padding-bottom: 4px;
+  }
+  .manchete-body { flex: 1; }
+  .manchete-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: #111;
+    line-height: 1.22;
+    margin-bottom: 8px;
+  }
+  .manchete-summary {
+    font-size: 16px;
+    line-height: 1.55;
+    color: #333;
+  }
+
+  /* ============ ARTIGOS LONGOS ============ */
+  .article {
+    padding: 0 20px;
+    margin-bottom: 6px;
+    page-break-before: always; break-before: page;
+  }
+  .article:first-of-type { page-break-before: auto; break-before: auto; }
+  .article-headline {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 25px;
+    font-weight: 800;
+    color: #111;
+    line-height: 1.15;
+    margin-bottom: 8px;
+    break-inside: avoid; page-break-inside: avoid;
+    break-after: avoid; page-break-after: avoid;
+  }
+  .article-deck {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 17px;
+    color: #555;
+    line-height: 1.45;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e6e6e6;
+    break-inside: avoid; page-break-inside: avoid;
+    break-after: avoid; page-break-after: avoid;
+  }
+  .article-body p {
+    font-size: 17px;
+    line-height: 1.65;
+    color: #1a1a1a;
+    margin-bottom: 14px;
+    break-inside: avoid; page-break-inside: avoid;
+    orphans: 3; widows: 3;
+  }
+  .article-body p:first-of-type::first-letter {
+    font-family: Georgia, serif;
+    font-size: 56px;
+    font-weight: 900;
+    float: left;
+    line-height: 0.9;
+    padding: 4px 8px 0 0;
+    color: #0D1B2A;
+  }
+  .article-body strong { color: #0D1B2A; background: linear-gradient(transparent 62%, #f6dfa8 62%); }
+
+  /* ============ MÊS A MÊS (comparativo) ============ */
+  .mesames-wrap { padding: 0 20px; }
+  .mesames-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .mesames-table th {
+    background: #0D1B2A; color: #fff; font-family: Georgia, serif;
+    font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px;
+    padding: 8px 6px; text-align: left; border-bottom: 3px solid #E9B44C;
+  }
+  .mesames-table td { padding: 8px 6px; border-bottom: 1px solid #ecece4; vertical-align: top; }
+  .mesames-table tr:nth-child(even) td { background: #fbfbf7; }
+
+  /* ============ VERIMO (RODAPÉ) ============ */
+  .verimo {
+    margin: 32px 20px 0;
+    border: 2px solid #0D1B2A;
+    padding: 22px;
+    background: #fbfbf7;
+    page-break-before: always; break-before: page;
+    break-inside: avoid; page-break-inside: avoid;
+    overflow: hidden;
+  }
+  .verimo-kicker {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #0D1B2A;
+    margin-bottom: 8px;
+    font-weight: 800;
+  }
+  .verimo-title {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: #111;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .verimo p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #333;
+    margin-bottom: 8px;
+  }
+  .verimo p strong { color: #0D1B2A; }
+  .verimo .ramos {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.6;
+  }
+  .verimo .savings {
+    display: block;
+    margin: 14px 0 6px;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: #0D1B2A;
+  }
+  .verimo .cta {
+    display: block;
+    background: #0D1B2A;
+    color: #fff !important;
+    text-align: center;
+    padding: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    font-size: 16px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 14px;
+  }
+
+  /* ============ BLOCO LUMEN POSTO CLUB ============ */
+  .cta-club {
+    margin: 32px 20px 0;
+    background: #0D1B2A;
+    padding: 30px 24px;
+    color: #fff;
+    text-align: center;
+  }
+  .cta-club .kicker {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #C9A84C;
+    margin-bottom: 12px;
+    font-weight: 800;
+  }
+  .cta-club .title {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.22;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .cta-club .sub {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #cfd6dd;
+    margin-bottom: 22px;
+  }
+  .cta-club .links {
+    border-top: 1px solid #1d4467;
+    padding-top: 18px;
+  }
+  .cta-club .link-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 15px;
+    color: #fff;
+    margin: 8px 0;
+    line-height: 1.4;
+  }
+  .cta-club .link-row .lbl {
+    font-family: Georgia, serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #C9A84C;
+    font-weight: 800;
+  }
+  .cta-club .link-row .val {
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  /* ============ COLOFON ============ */
+  .colofon {
+    text-align: center;
+    padding: 30px 20px 12px;
+    border-top: 2px solid #0D1B2A;
+    margin-top: 30px;
+    page-break-before: always; break-before: page;
+    break-inside: avoid; page-break-inside: avoid;
+    overflow: hidden;
+  }
+  .colofon .brand {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-weight: 800;
+    color: #111;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .colofon .tagline {
+    font-style: italic;
+    font-size: 12px;
+    color: #555;
+    margin-top: 6px;
+    font-family: Georgia, serif;
+  }
+  .colofon .fontes {
+    font-size: 11px;
+    color: #666;
+    margin-top: 14px;
+    line-height: 1.5;
+    padding-top: 12px;
+    border-top: 1px solid #d0d0d0;
+  }
+  .colofon .fontes strong {
+    color: #0D1B2A;
+    text-transform: uppercase;
+    font-style: normal;
+    letter-spacing: 1.5px;
+    font-size: 10px;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* ============ RESUMO / O QUE MUDOU (lista com borda dourada) ============ */
+  .resumo30 { margin: 18px 20px 6px; padding: 14px 16px 12px; background: #fbf6ea; border-left: 4px solid #E9B44C; break-inside: avoid; page-break-inside: avoid; }
+  .resumo30-titulo { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; font-weight: 800; color: #0D1B2A; margin-bottom: 8px; }
+  .resumo30 ol, .resumo30 ul { padding-left: 18px; }
+  .resumo30 li { font-size: 16px; line-height: 1.5; color: #1a1a1a; margin-bottom: 10px; }
+  .resumo30 strong { color: #0D1B2A; }
+
+  /* ============ ANÁLISE DO EDITOR ============ */
+  .article-opiniao {
+    margin-top: 20px;
+    padding: 14px 16px;
+    background: #f5f0e3;
+    border-left: 4px solid #0D1B2A;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .opiniao-label {
+    font-family: Georgia, serif;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: #0D1B2A;
+    font-weight: 800;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .article-opiniao p {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #333;
+    margin: 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="paper">
+
+  <!-- MASTHEAD -->
+  <div class="masthead">
+    <div class="top-rule"></div>
+    <div class="brand-row"><img class="brand-logo" src="../../assets/marca/lumen-assinatura-principal.svg" alt="Lumen"><span class="brand-club">Lumen Posto Club</span></div>
+    <h1>Posto em Dia</h1>
+    <div class="subtitle">O Semanário do Revendedor de Combustíveis</div>
+    <div class="selo">Edição Trimestral · 4º Trimestre de 2026</div>
+    <div class="meta">
+      <span class="edicao">Fechamento do trimestre</span>
+      <span>01 Out a 31 Dez / 2026</span>
+    </div>
+  </div>
+
+  <!-- O PERÍODO EM NÚMEROS -->
+  <div class="section-header">O Período em Números</div>
+  <div class="section-sub">Início e fim do 4º trimestre, variação nos 3 meses e máxima/mínima — cada valor com data e fonte.</div>
+  <div class="indic-wrap">
+
+    <div class="indic-block">
+      <div class="indic-block-title">Petróleo</div>
+      <div class="indic-grid">
+        <div class="indic">
+          <div class="indic-name">Brent (USD/barril)</div>
+          <div class="indic-row">
+            <div class="indic-value">US$ 90,17</div>
+            <div class="indic-var down">-9,5% no trimestre (de US$99,68 em 02/out)</div>
+          </div>
+          <div class="indic-source">Máx. US$114,50 (28/out, intradia) · mín. US$83,26 (15/dez) — TradingEconomics/Painel diário Lumen</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">WTI (USD/barril)</div>
+          <div class="indic-row">
+            <div class="indic-value">US$ 80,87</div>
+            <div class="indic-var down">-11,4% no trimestre (de US$91,24 em 02/out)</div>
+          </div>
+          <div class="indic-source">Máx. US$99,47 (22/out) · mín. US$76,15 (15/dez) — TradingEconomics/Painel diário Lumen</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="indic-block">
+      <div class="indic-block-title">Câmbio</div>
+      <div class="indic-grid">
+        <div class="indic">
+          <div class="indic-name">USD/BRL</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 5,7300</div>
+            <div class="indic-var up">+9,4% no trimestre (de R$5,24 em 02/out; fech. 30/dez, B3 sem pregão em 31/dez)</div>
+          </div>
+          <div class="indic-source">Máx. R$5,9323 (19/nov, maior desde abr/2025) · mín. R$4,99 (09/out) — BCB PTAX/Painel diário Lumen</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">EUR/BRL</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 6,0571</div>
+            <div class="indic-var up">+2,8% no trimestre (de R$5,89 em 02-03/out; fech. 30/dez)</div>
+          </div>
+          <div class="indic-source">Máx. R$6,2189 (15/dez) · mín. R$5,58 (09/out) — Painel diário Lumen</div>
+        </div>
+        <div class="indic indic-full">
+          <div class="indic-name">DXY (Dollar Index)</div>
+          <div class="indic-row">
+            <div class="indic-value">107,44</div>
+            <div class="indic-var up">+5,4% no trimestre (de 101,94 em 02/out); extremos do período coincidem com início e fim</div>
+          </div>
+          <div class="indic-source">Máx. 107,44 (31/dez) · mín. 101,94 (02/out) — TradingEconomics/Painel diário Lumen</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="indic-block">
+      <div class="indic-block-title">Bolsas</div>
+      <div class="indic-grid">
+        <div class="indic">
+          <div class="indic-name">Ibovespa</div>
+          <div class="indic-row">
+            <div class="indic-value">168.104 pts</div>
+            <div class="indic-var down">-12,5% no trimestre (de 192.114,55 pts em 02/out; fech. oficial 30/dez, sem pregão em 31/dez)</div>
+          </div>
+          <div class="indic-source">Máx. 209.113,05 pts (09/out, recorde histórico) · mín. 163.255 pts (15/dez) — InfoMoney/Painel diário Lumen</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Dow Jones</div>
+          <div class="indic-row">
+            <div class="indic-value">49.392 pts</div>
+            <div class="indic-var down">-3,5% no trimestre (de 51.176,96 pts em 02/out)</div>
+          </div>
+          <div class="indic-source">Máx. 52.867,98 (22/out) · mín. 47.946 (16/dez) — Painel diário Lumen</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">S&amp;P 500</div>
+          <div class="indic-row">
+            <div class="indic-value">7.239 pts</div>
+            <div class="indic-var down">-6,3% no trimestre (de 7.722,72 pts em 02/out)</div>
+          </div>
+          <div class="indic-source">Máx. 7.813,89 (09/out) · mín. 6.947 (15/dez) — Painel diário Lumen</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Nasdaq</div>
+          <div class="indic-row">
+            <div class="indic-value">24.381 pts</div>
+            <div class="indic-var down">-10,3% no trimestre (de 27.190,86 pts em 02/out)</div>
+          </div>
+          <div class="indic-source">Máx. 27.362,38 (09/out) · mín. 23.331 (15/dez) — Painel diário Lumen</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="indic-block">
+      <div class="indic-block-title">Juros &amp; Inflação</div>
+      <div class="indic-grid">
+        <div class="indic">
+          <div class="indic-name">Selic</div>
+          <div class="indic-row">
+            <div class="indic-value">13,75% a.a.</div>
+            <div class="indic-var neutral">sem alteração no trimestre; mantida por unanimidade em 2 reuniões (04/nov e 09/dez)</div>
+          </div>
+          <div class="indic-source">Banco Central/Copom; próxima reunião em 26-27/jan/2027</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Fed Funds</div>
+          <div class="indic-row">
+            <div class="indic-value">4,00% – 4,25%</div>
+            <div class="indic-var up">alta de 0,25 p.p. no trimestre, em 09/dez (de 3,75%-4,00% em 02/out)</div>
+          </div>
+          <div class="indic-source">Federal Reserve/FOMC</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">IPCA 12 meses (IBGE)</div>
+          <div class="indic-row">
+            <div class="indic-value">4,82%</div>
+            <div class="indic-var up">ante 4,47% na leitura do IPCA-15 de setembro (25/set) — indicadores de metodologias diferentes, cada um com sua data</div>
+          </div>
+          <div class="indic-source">IBGE, ref. novembro, via painel diário Lumen (31/dez)</div>
+        </div>
+        <div class="indic indic-full">
+          <div class="indic-name">Focus — projeções para 2026</div>
+          <div class="indic-row">
+            <div class="indic-value">IPCA 5,21% · Selic 13,75% · dólar R$5,67</div>
+            <div class="indic-var up">IPCA subiu de 4,99% (Focus de 28-30/set) para 5,21% no último boletim do trimestre (09/dez); PIB 2026 caiu de 1,86% para 1,80%-1,85% ao longo do período</div>
+          </div>
+          <div class="indic-source">Banco Central/Boletim Focus (28-30/set e 09/dez)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="indic-block">
+      <div class="indic-block-title">Preço na Bomba (ANP)</div>
+      <div class="indic-grid">
+        <div class="indic">
+          <div class="indic-name">Gasolina C (média Brasil)</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 6,44/L</div>
+            <div class="indic-var down">-1,7% no trimestre (de R$6,55/L na semana 28/set-04/out)</div>
+          </div>
+          <div class="indic-source">Máx. R$6,55/L (sem. 28/set) · mín. R$6,44/L (sem. 21-27/dez) — ANP, série "semanal-brasil-desde-2013"</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Etanol Hidratado (média Brasil)</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 4,38/L</div>
+            <div class="indic-var up">+6,1% no trimestre (de R$4,13/L na semana 28/set-04/out)</div>
+          </div>
+          <div class="indic-source">Máx. R$4,38/L (sem. 21-27/dez) · mín. R$4,11/L (sem. 12 e 19/out) — ANP</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Diesel S-10 (média Brasil)</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 6,98/L</div>
+            <div class="indic-var down">-5,0% no trimestre (de R$7,35/L na semana 28/set-04/out)</div>
+          </div>
+          <div class="indic-source">Máx. R$7,36/L (sem. 05/out) · mín. R$6,98/L (sem. 21-27/dez) — ANP</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Diesel comum (S-500, média Brasil)</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 6,73/L</div>
+            <div class="indic-var down">-2,5% no trimestre (de R$6,90/L na semana 28/set-04/out)</div>
+          </div>
+          <div class="indic-source">Máx. R$7,02/L (sem. 02/nov) · mín. R$6,73/L (sem. 21-27/dez) — ANP</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="indic-block">
+      <div class="indic-block-title">Usina (CEPEA/ESALQ)</div>
+      <div class="indic-grid">
+        <div class="indic">
+          <div class="indic-name">Etanol Hidratado SP</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 3,1393/L</div>
+            <div class="indic-var up">+19,0% no trimestre (de R$2,6374/L na semana 05-09/out)</div>
+          </div>
+          <div class="indic-source">CEPEA/ESALQ, via painel diário Lumen (leitura de 28-30/dez)</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Etanol Anidro SP</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 3,6801/L</div>
+            <div class="indic-var up">+20,3% no trimestre (de R$3,0579/L em 02/out)</div>
+          </div>
+          <div class="indic-source">CEPEA/ESALQ, via painel diário Lumen (leitura de 28-30/dez)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="indic-block">
+      <div class="indic-block-title">Petrobras (Refinaria)</div>
+      <div class="indic-grid">
+        <div class="indic">
+          <div class="indic-name">Diesel S-10</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 3,35/L</div>
+            <div class="indic-var neutral">zero reajustes no trimestre inteiro; parado desde 1º/jun, 213 dias em 31/dez</div>
+          </div>
+          <div class="indic-source">Painel diário Lumen (média de postos, 31/dez)</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Gasolina A</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 3,09/L</div>
+            <div class="indic-var neutral">zero reajustes no trimestre inteiro; parada desde 10/set, 112 dias em 31/dez</div>
+          </div>
+          <div class="indic-source">Painel diário Lumen (média de postos, 31/dez)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="indic-block">
+      <div class="indic-block-title">Defasagem Petrobras (Abicom)</div>
+      <div class="indic-grid">
+        <div class="indic">
+          <div class="indic-name">Diesel</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 1,71/L (52%)</div>
+            <div class="indic-var down">melhora de R$1,63/L no trimestre (de R$3,34/L, 102% abaixo, em 28/set)</div>
+          </div>
+          <div class="indic-source">Máx. R$3,53/L, 108% abaixo (22/out, superou a subvenção de R$3,52/L) · mín. R$1,66/L, 82% abaixo (11/nov) — Abicom, via painel diário Lumen</div>
+        </div>
+        <div class="indic">
+          <div class="indic-name">Gasolina</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 0,33/L abaixo (11%)</div>
+            <div class="indic-var up">de R$0,95/L abaixo (32%, 28/set) para R$0,33/L abaixo (11%, 30/dez); no meio do caminho, chegou a ficar R$0,15/L ACIMA da paridade (5%, 01/dez)</div>
+          </div>
+          <div class="indic-source">Abicom, via painel diário Lumen</div>
+        </div>
+        <div class="indic indic-full">
+          <div class="indic-name">Subvenção diesel</div>
+          <div class="indic-row">
+            <div class="indic-value">R$ 2,12/L</div>
+            <div class="indic-var neutral">valor-padrão do trimestre, renovado mês a mês; chegou a cair para R$1,00/L por cerca de uma semana em meados de novembro</div>
+          </div>
+          <div class="indic-source">Ministério da Fazenda, via painel diário Lumen</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- O QUE MUDOU PARA O SEU POSTO -->
+  <div class="section-header">O Que Mudou Para o Seu Posto</div>
+  <div class="resumo30">
+    <div class="resumo30-titulo">7 pontos do trimestre</div>
+    <ol>
+      <li><strong>O trimestre foi dominado pela eleição e por um choque cambial histórico:</strong> Lula foi reeleito no domingo (25/out), e na segunda seguinte (26/out) a B3 acionou seu primeiro circuit breaker desde a pandemia — Ibovespa -13,88%, dólar +8,41% a R$5,409 no dia. O custo de importar combustível mudou de patamar da noite para o dia; quem tinha contrato de compra sem trava cambial sentiu o impacto direto.</li>
+      <li><strong>A Petrobras não tocou em nenhum preço nos 3 meses:</strong> diesel S-10 segue em R$3,35/L desde 1º/jun (213 dias em 31/dez) e gasolina A em R$3,09/L desde 10/set (112 dias) — mesmo com o Brent oscilando entre US$83 e US$114,50 no período. Preço de tabela parado não é custo de reposição parado: é a Abicom que se mexe, não a Petrobras.</li>
+      <li><strong>A defasagem do diesel bateu recorde e depois recuou bastante:</strong> chegou a superar a própria subvenção do governo (R$3,53/L de defasagem contra R$3,52/L de subsídio, 22/out) e fechou o trimestre em R$1,71/L, 52% abaixo da paridade (30/dez). A compra que fazia sentido antecipar em outubro, hoje tem alívio bem maior.</li>
+      <li><strong>Juros pararam aqui, subiram lá fora:</strong> o Copom manteve a Selic em 13,75% nas duas reuniões do trimestre (04/nov e 09/dez), interrompendo uma sequência de cortes, enquanto o Federal Reserve subiu os juros americanos para 4,00%-4,25% (09/dez). O diferencial pressionou o real e encareceu a importação em reais, mesmo com o petróleo caindo em dólar.</li>
+      <li><strong>Dois benefícios fiscais oscilaram o trimestre inteiro:</strong> a subvenção de R$2,12/L ao diesel chegou a cair para R$1,00/L por cerca de uma semana em novembro antes de voltar ao valor cheio, e a isenção federal da gasolina foi renovada por decreto em 10/dez. Não trate nenhum dos dois como permanente na precificação de 2027 — ambos se renovam mês a mês, por portaria.</li>
+      <li><strong>A fiscalização ficou mais pesada, mas mudou de mão:</strong> a multa por preço abusivo subiu a R$500 milhões (MP 1.393, set-out) e a Senacon fechou o ano com 13.046 ações e R$3,1 milhões em multas a postos, mas a ANP perdeu, com o fim da MP 1.340, a competência para autuar por preço — reclamação de preço agora vai para o Procon ou a Senacon, não mais para a ANP.</li>
+      <li><strong>A jornada do frentista mudou por decisão do STF:</strong> desde 16/dez, a semana máxima caiu de 44h para 42h na escala 5x2, sem adicional de hora extra pelos minutos excedentes até dezembro de 2027. Recalcule a escala agora, antes de fechar a folha de janeiro.</li>
+    </ol>
+  </div>
+
+  <!-- 10 MANCHETES -->
+  <div class="section-header">As 10 Manchetes do Trimestre</div>
+  <div class="manchetes-wrap">
+    <div class="manchete">
+      <div class="manchete-num">1</div>
+      <div class="manchete-body">
+        <div class="manchete-title">Lula vence o 2º turno com 51,79% dos votos (64,2 milhões) contra 48,21% de Flávio Bolsonaro e assume o 4º mandato administrando o maior choque cambial desde a pandemia (25/out)</div>
+        <div class="manchete-summary">O TSE declarou o petista matematicamente eleito às 21h10 de domingo, 25 de outubro. Geraldo Alckmin foi reeleito vice. Menos de 24 horas depois, o mercado devolveu a reação mais dura a uma eleição brasileira em seis anos, com reflexo direto no custo de importação de combustível em reais.</div>
+      </div>
+    </div>
+    <div class="manchete">
+      <div class="manchete-num">2</div>
+      <div class="manchete-body">
+        <div class="manchete-title">B3 aciona 1º circuit breaker desde a pandemia: Ibovespa cai 13,88% e dólar dispara a R$5,409 na segunda (26/out), horas após a reeleição</div>
+        <div class="manchete-summary">O pregão de 26 de outubro teve o primeiro circuit breaker da B3 desde março de 2020. Analistas apontaram dúvidas sobre a política fiscal do 4º mandato, não o resultado em si, como gatilho principal da aversão a risco que seguiu pressionando bolsa e câmbio até o fim da semana (29/out).</div>
+      </div>
+    </div>
+    <div class="manchete">
+      <div class="manchete-num">3</div>
+      <div class="manchete-body">
+        <div class="manchete-title">Defasagem do diesel supera, por R$0,01/litro, a subvenção do governo ao combustível importado, enquanto o Brent fecha a semana em US$113,17 (22/out)</div>
+        <div class="manchete-summary">O hiato nas refinarias da Petrobras chegou a R$3,53/litro na quinta, 22 de outubro, passando o subsídio de R$3,52/litro. O Conselho de Administração da estatal se reuniu na segunda seguinte (26/out) para discutir reajustes, na primeira decisão de preços após o 2º turno — mas nenhum reajuste veio.</div>
+      </div>
+    </div>
+    <div class="manchete">
+      <div class="manchete-num">4</div>
+      <div class="manchete-body">
+        <div class="manchete-title">Copom interrompe sequência de cinco cortes e mantém a Selic em 13,75% por unanimidade, dias depois do choque cambial da reeleição (04/nov)</div>
+        <div class="manchete-summary">A decisão da 282ª reunião do Comitê, em 03-04 de novembro, foi unânime entre os sete integrantes, incluindo o presidente Gabriel Galípolo. O mercado já esperava a pausa — mas ela chegou enquanto o dólar ainda não tinha estabilizado após o pico de outubro.</div>
+      </div>
+    </div>
+    <div class="manchete">
+      <div class="manchete-num">5</div>
+      <div class="manchete-body">
+        <div class="manchete-title">Câmara aprova PLP 299/2026 por 353 votos a 128 e retira R$10,5 bilhões do subsídio ao diesel da meta fiscal; texto vai à sanção (24/nov)</div>
+        <div class="manchete-summary">Em sessão concluída na madrugada de 24 de novembro, a Câmara manteve o texto aprovado pelo Senado sem alterações. O projeto, sancionado no mesmo dia como Lei Complementar 239/2026, dá ao Executivo novos instrumentos de contingenciamento e garante formalmente o espaço fiscal para o subsídio ao diesel em 2026.</div>
+      </div>
+    </div>
+    <div class="manchete">
+      <div class="manchete-num">6</div>
+      <div class="manchete-body">
+        <div class="manchete-title">Lula escolhe Luiz Carlos Trabuco para a Fazenda a partir de 2027, e mercado dispara: Ibovespa sobe 6,07% e dólar cai a R$5,7464 (26/nov)</div>
+        <div class="manchete-summary">O presidente confirmou o presidente do conselho do Bradesco como futuro ministro da Fazenda, substituindo Dario Durigan a partir de janeiro de 2027. A notícia impulsionou o Ibovespa à maior alta diária desde o 1º turno das eleições e derrubou o dólar ao menor valor desde 13 de novembro.</div>
+      </div>
+    </div>
+    <div class="manchete">
+      <div class="manchete-num">7</div>
+      <div class="manchete-body">
+        <div class="manchete-title">Fed sobe juros a 4,00%-4,25% e Copom mantém Selic em 13,75% na mesma "Super Quarta" (09/dez); dólar cai e Ibovespa rompe sequência de 6 quedas</div>
+        <div class="manchete-summary">Na última reunião do ano de cada autoridade monetária, o Federal Reserve subiu os juros americanos em 0,25 ponto — segunda alta de 2026 —, e o Copom manteve a Selic pela segunda vez seguida. O dólar recuou no dia e o Ibovespa fechou em alta pela primeira vez em seis pregões.</div>
+      </div>
+    </div>
+    <div class="manchete">
+      <div class="manchete-num">8</div>
+      <div class="manchete-body">
+        <div class="manchete-title">STF mantém escala 5x2 em vigor desde quarta (16/dez); jornada máxima cai de 44h para 42h e atinge em cheio a escala de frentistas</div>
+        <div class="manchete-summary">O plenário virtual do STF, com voto do relator Flávio Dino, formou maioria para manter a entrada em vigor da escala 5x2 a partir de 16 de dezembro, com a jornada semanal máxima caindo de 44 para 42 horas. Pedidos da CNC e da CNI para adiar ou suspender o calendário foram rejeitados.</div>
+      </div>
+    </div>
+    <div class="manchete">
+      <div class="manchete-num">9</div>
+      <div class="manchete-body">
+        <div class="manchete-title">Brent dispara 4% na quinta (17/dez) com ataques a petroleiros em Ormuz; defasagem da gasolina na Abicom quase dobra em 1 dia</div>
+        <div class="manchete-summary">O Brent fechou 17 de dezembro em alta de 4%, a US$89,66, após uma onda de ataques a petroleiros no Estreito de Ormuz. Na tabela da Abicom do dia seguinte, a defasagem da gasolina saltou de R$0,16/L para R$0,30/L — o choque que empurrou o Brent para o patamar acima de US$90 que o trimestre fechou sustentando.</div>
+      </div>
+    </div>
+    <div class="manchete">
+      <div class="manchete-num">10</div>
+      <div class="manchete-body">
+        <div class="manchete-title">Petrobras prorroga até 30/jun/2027 o prazo para fechar a conta da política de preços de 2026; não há mudança no diesel nem na gasolina (22/dez)</div>
+        <div class="manchete-summary">Em fato relevante de terça, 22 de dezembro, a Petrobras estendeu, em caráter excepcional, o período de apuração da sua estratégia comercial de 2026 — que terminaria em dezembro — até 30 de junho de 2027, citando o choque extraordinário do petróleo e riscos geopolíticos persistentes ao longo do ano.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MERCADO DE COMBUSTÍVEIS -->
+  <div class="section-header">Preço e Margem na Bomba</div>
+  <div class="article">
+    <div class="article-headline">Diesel cai 5% e gasolina recua quase 2% na bomba no trimestre, mas etanol sobe 6% puxado por uma alta de 19% a 20% na usina</div>
+    <div class="article-deck">Série oficial da ANP mostra o diesel liderando a queda nos três meses; CEPEA/ESALQ aponta o etanol em São Paulo subindo cerca de um quinto entre o início de outubro e o fim de dezembro</div>
+    <div class="article-body">
+      <p>A série semanal oficial da ANP mostra o <strong>diesel S-10</strong> caindo 5,0% ao longo do trimestre, de R$7,35/L na semana que fechou em 04/out para R$6,98/L na semana que fechou em 27/dez — e o diesel comum (S-500) acompanhou, de R$6,90/L a R$6,73/L, queda de 2,5%. A <strong>gasolina C</strong> teve recuo mais discreto, de R$6,55/L para R$6,44/L (-1,7%). O <strong>etanol hidratado</strong> foi na contramão: subiu 6,1% no mesmo intervalo, de R$4,13/L para R$4,38/L, com a maior parte da alta concentrada em novembro e dezembro.</p>
+      <p>A explicação para o etanol está na ponta da usina: o <strong>CEPEA/ESALQ</strong> mostra o etanol hidratado produtor em São Paulo subindo 19,0% entre a semana de 05-09/out (R$2,6374/L) e a leitura de 28-30/dez (R$3,1393/L), com o anidro avançando 20,3% no mesmo período (de R$3,0579/L em 02/out para R$3,6801/L). Com a usina bem mais cara e o diesel mais barato, a relação etanol/gasolina que o posto usa para orientar o consumidor na bomba se estreitou ao longo do trimestre — o diesel ficou proporcionalmente mais vantajoso para quem compra, e o etanol, menos.</p>
+      <p>Para o revendedor, o trimestre deixa dois movimentos que não se cancelam: queda real no custo de reposição do diesel, e uma pressão de alta de quase 20% vinda da usina para o etanol, ainda só parcialmente repassada à bomba. <strong>Reveja o ponto de equilíbrio etanol/gasolina na virada do ano</strong> — se a usina seguir subindo no 1º trimestre de 2027, a defasagem entre o preço pago ao produtor e o praticado na bomba tende a se fechar rápido.</p>
+    </div>
+    <div class="article-opiniao"><span class="opiniao-label">Análise do editor</span><p>Três meses de diesel mais barato e etanol mais caro na mesma série de preços é o tipo de sinal que só aparece quando você olha o trimestre inteiro, não a semana isolada. Quem decide compra mês a mês, sem cruzar com a usina, corre atrás do prejuízo um trimestre depois.</p></div>
+  </div>
+
+  <!-- PETROBRAS E DEFASAGEM -->
+  <div class="section-header">Petrobras e Defasagem</div>
+  <div class="article">
+    <div class="article-headline">Petrobras passa os 3 meses inteiros sem mexer em preço e ainda ganha até junho de 2027 para fechar a conta de 2026, mesmo com a defasagem do diesel batendo recorde em outubro</div>
+    <div class="article-deck">213 dias sem reajuste no diesel e 112 na gasolina ao fim do trimestre; Abicom mostra o hiato do diesel saindo de R$3,34/L para um pico de R$3,53/L (22/out) antes de fechar o ano em R$1,71/L</div>
+    <div class="article-body">
+      <p>A <strong>Petrobras</strong> não tocou nos preços de refinaria em nenhum dia do trimestre: o diesel S-10 segue em <strong>R$3,35/L</strong>, agora há 213 dias sem reajuste (desde 1º de junho), e a gasolina A em <strong>R$3,09/L</strong>, há 112 dias (desde 10 de setembro) — ambas as datas bem anteriores ao início de outubro. Em fato relevante de 22 de dezembro, a companhia foi além e prorrogou até <strong>30 de junho de 2027</strong> o prazo para fechar a métrica de aderência da sua política de preços de 2026 — que terminaria agora, em dezembro —, alegando o choque extraordinário do petróleo ao longo do ano, que levou o Brent de US$99,68 (02/out) a um pico intradia de US$114,50 (28/out) antes de fechar o trimestre em US$90,17.</p>
+      <p>Enquanto a refinaria ficou parada, a <strong>defasagem da Abicom</strong> deu uma volta completa. No diesel, o hiato em relação à paridade de importação partiu de <strong>R$3,34/L (102% abaixo)</strong> em 28 de setembro, bateu um recorde de <strong>R$3,53/L (108% abaixo)</strong> em 22 de outubro — superando, por um centavo, a própria subvenção do governo de R$3,52/L —, recuou a R$1,66/L em meados de novembro e fechou o trimestre em <strong>R$1,71/L (52% abaixo)</strong>, em 30 de dezembro. Na gasolina, o movimento foi na mesma direção geral, mas com um detalhe raro: o produto chegou a ficar <strong>R$0,15/L (5%) ACIMA</strong> da paridade em 1º de dezembro — ou seja, por alguns dias a Petrobras vendeu mais caro que o custo de importação —, antes de fechar o ano de volta <strong>R$0,33/L (11%) abaixo</strong>.</p>
+      <p>Para o posto, a lição do trimestre é separar dois relógios diferentes: o da refinaria, que não anda desde junho e setembro, e o da Abicom, que andou o tempo inteiro e trocou de direção várias vezes nos três meses — inclusive quase dobrando em um único dia, em 17-18 de dezembro, por causa dos ataques em Ormuz. <strong>Trate o novo prazo de junho de 2027 como mais tempo para decidir, não como preço represado</strong> — a métrica de aderência fechou o ano em 99% para o diesel e 95% para a gasolina, dentro da banda que a própria companhia considera aceitável.</p>
+    </div>
+    <div class="article-opiniao"><span class="opiniao-label">Análise do editor</span><p>Um trimestre inteiro sem reajuste na refinaria, com a Abicom balançando entre recorde e quase paridade pelo meio do caminho, é a prova de que olhar só a tabela da Petrobras no fim do trimestre esconde o filme inteiro. O risco de reajuste em janeiro não se lê pela foto de 31 de dezembro.</p></div>
+  </div>
+
+  <!-- TRIBUTOS E REGULAÇÃO -->
+  <div class="section-header">Tributos e Regulação</div>
+  <div class="article">
+    <div class="article-headline">Subsídios ao diesel e à gasolina oscilaram o trimestre inteiro, a multa por preço abusivo subiu a R$500 milhões e a jornada do frentista mudou por decisão do STF</div>
+    <div class="article-deck">Lei Complementar 239/2026 garantiu R$10,5 bi fora da meta fiscal para o diesel; Confaz já travou dois novos degraus tributários para janeiro e fevereiro; ANP perde poder de multar por preço, mas abre consulta para travar o funcionamento de posto inadimplente</div>
+    <div class="article-body">
+      <p>No início do trimestre, a <strong>multa por preço abusivo de combustível</strong> foi elevada a até R$500 milhões por infração pela MP 1.393/2026, na esteira da Operação Carga Pesada, que somou mais de R$700 milhões em multas a distribuidoras já em 28 de setembro. A <strong>subvenção de R$2,12 por litro</strong> ao diesel rodoviário foi renovada mês a mês ao longo dos três meses — com uma rodada de 30 dias em que caiu para R$1,00/L, em meados de novembro, antes de voltar ao valor cheio — e passou a ser sustentada, desde novembro, pela <strong>Lei Complementar 239/2026</strong> (conversão do PLP 299/2026, aprovado na Câmara por 353 a 128 votos e sancionado em 24 de novembro), que reservou até R$10,5 bilhões fora da meta fiscal de 2026 para o benefício. Já a <strong>isenção federal de PIS/Cofins e Cide sobre a gasolina A</strong>, de R$0,89/L, foi renovada pelo Decreto 13.200 em 10 de dezembro.</p>
+      <p>Enquanto os benefícios federais oscilaram mês a mês, o <strong>Confaz</strong> travou dois movimentos tributários sem qualquer relação com petróleo ou câmbio: o novo PMPF do ICMS entrou em vigor em todo o país em 1º de outubro, o Ato Cotepe/PMPF nº 31/2026 atualizou, desde 1º de dezembro, os preços de referência do ICMS de QAV, etanol anidro, GNV, GNI e óleo combustível, e uma terceira decisão, fechada ainda em dezembro, eleva o <strong>ICMS da gasolina de R$1,57/L para R$1,64/L (+4,5%)</strong> a partir de 1º de fevereiro de 2027. Na fiscalização, a <strong>ANP</strong> e a Senacon mantiveram a Operação Carga Pesada ativa o trimestre inteiro — a Senacon fechou o ano com 13.046 ações e R$3,1 milhões em multas a 18 postos —, mas a ANP perdeu, com o fim da MP 1.340/2026, o poder de autuar diretamente por preço abusivo, competência que passa a ser do Procon e da Senacon. Em 17 de dezembro, a agência abriu consulta pública de 45 dias (até 31/jan/2027) para passar a condicionar o direito de operar de posto inadimplente com o programa de monitoramento de qualidade.</p>
+      <p>No trabalhista, o <strong>STF</strong> manteve em vigor, a partir de 16 de dezembro, a redução da jornada máxima de 44 para 42 horas semanais da escala 5x2 — mudança que atinge direto a escala de frentistas e não tem adicional de hora extra pelos minutos excedentes até a etapa seguinte, de 40 horas, em dezembro de 2027. <strong>Separe no seu planejamento de 2027 o que depende de decreto federal (reversível a qualquer momento, como os subsídios) do que já está fechado no Confaz e no STF (certo, com data marcada)</strong> — são dois tipos de risco diferentes, e só o segundo já pode entrar na planilha de custos sem ressalva.</p>
+    </div>
+    <div class="article-opiniao"><span class="opiniao-label">Análise do editor</span><p>Um trimestre de vaivém em subsídio federal distraiu de duas decisões silenciosas e já fechadas — o ICMS de fevereiro e a nova regra de qualidade da ANP — que não dependem de decreto renovável. Vale mais planilha para o que não faz manchete.</p></div>
+  </div>
+
+  <!-- ECONOMIA -->
+  <div class="section-header">Economia</div>
+  <div class="article">
+    <div class="article-headline">Selic parada, Fed sobe, dólar dispara 9,4% e Ibovespa cai 12,5% no trimestre que teve eleição, circuit breaker e recorde histórico de bolsa na mesma janela de três semanas</div>
+    <div class="article-deck">Juro doméstico e americano seguiram em direções opostas desde novembro; o real passou por um recorde de alta (09/out) e por um tombo histórico (26/out) antes de fechar o ano mais depreciado</div>
+    <div class="article-body">
+      <p>A <strong>Selic</strong> não se mexeu no trimestre: ficou em 13,75% ao ano nos três meses, confirmada em duas reuniões do Copom (04/nov e 09/dez), interrompendo a sequência de cortes que vinha do 1º semestre. Do outro lado do Equador, o <strong>Federal Reserve</strong> subiu os juros americanos em 0,25 ponto em 9 de dezembro, para a faixa de 4,00%-4,25%, segunda alta do ano. A combinação de juro parado aqui e juro subindo lá fora, somada ao choque político da reeleição, pressionou o real ao longo do trimestre: o <strong>dólar</strong> chegou a cair a R$4,99 em 9 de outubro — com o Ibovespa batendo recorde histórico de 209.113 pontos no mesmo dia —, disparou a R$5,409 no circuit breaker de 26 de outubro, tocou o pico do trimestre em R$5,9323 em 19 de novembro, e fechou o ano em R$5,7300 (30/dez), alta de 9,4% frente ao início de outubro.</p>
+      <p>A <strong>inflação</strong> também acelerou ao longo do período: o Boletim Focus de 28-30 de setembro projetava IPCA de 4,99% para 2026; o último boletim do trimestre, de 9 de dezembro, já mostrava 5,21%. O IPCA acumulado em 12 meses pelo IBGE fechou o trimestre em 4,82% (referência novembro, divulgado em dezembro) — acima do teto da meta de inflação. O IPCA fechado de dezembro só sai em 12 de janeiro de 2027.</p>
+      <p>No mercado acionário, o <strong>Ibovespa</strong> fechou o trimestre em queda de 12,5%, de 192.114 pontos (02/out) para 168.104 pontos no fechamento oficial de 30 de dezembro — depois de bater recorde histórico em outubro e de despencar 13,88% em um único pregão em 26 de outubro. <strong>Trate o dólar mais caro como custo estrutural na reposição do 1º trimestre de 2027</strong>, não como ruído passageiro da eleição — o Fed sinalizou, na ata de 30/dez, que a maioria dos dirigentes ainda vê espaço para novas altas de juro em 2027, o que tende a manter a pressão sobre o real.</p>
+    </div>
+  </div>
+
+  <!-- OS 3 MESES LADO A LADO -->
+  <div class="section-header">Os 3 Meses Lado a Lado</div>
+  <div class="section-sub">Outubro, novembro e dezembro de 2026, coluna a coluna.</div>
+  <div class="mesames-wrap">
+    <table class="mesames-table">
+      <tr>
+        <th>Indicador</th>
+        <th>Outubro</th>
+        <th>Novembro</th>
+        <th>Dezembro</th>
+      </tr>
+      <tr>
+        <td><strong>Brent</strong></td>
+        <td>US$99,68 (02/out) → pico intradia US$114,50 (28/out)</td>
+        <td>US$98,47 (06/nov) → US$91,95 (20/nov)</td>
+        <td>US$94,56 (01/dez) → mín. US$83,26 (15/dez) → US$90,17 (31/dez)</td>
+      </tr>
+      <tr>
+        <td><strong>Dólar</strong></td>
+        <td>R$5,24 (02/out) → recorde de queda R$4,99 (09/out) → R$5,409 no circuit breaker (26/out)</td>
+        <td>R$5,52 (06/nov) → pico R$5,9323 (19/nov) → R$5,7464 (26/nov, após Trabuco)</td>
+        <td>R$5,5804 (01/dez) → R$5,7300 (30/dez)</td>
+      </tr>
+      <tr>
+        <td><strong>Ibovespa</strong></td>
+        <td>recorde histórico 209.113 pts (09/out) → tombo de 13,88% em 176.608 pts (26/out)</td>
+        <td>168.369 pts (06/nov) → 176.799,84 pts (26/nov, maior alta diária desde o 1º turno)</td>
+        <td>175.168 pts (01/dez) → mín. 163.255 pts (15/dez) → 168.104 pts (30/dez)</td>
+      </tr>
+      <tr>
+        <td><strong>Selic / Fed</strong></td>
+        <td>sem reunião do Copom; Fed mantém 3,75%-4,00% (28/out)</td>
+        <td>Copom mantém Selic em 13,75% (04/nov), interrompendo 5 cortes seguidos</td>
+        <td>"Super Quarta" (09/dez): Fed sobe a 4,00%-4,25%; Copom mantém Selic em 13,75%</td>
+      </tr>
+      <tr>
+        <td><strong>Petrobras</strong></td>
+        <td>zero reajustes; Conselho discute defasagem "insustentável" (26/out), sem decisão</td>
+        <td>zero reajustes (162 dias sem mexer no diesel, citado em 13/nov)</td>
+        <td>zero reajustes; prorroga prazo da política de preços até 30/jun/2027 (22/dez)</td>
+      </tr>
+      <tr>
+        <td><strong>Defasagem diesel (Abicom)</strong></td>
+        <td>de R$3,34/L (102%, 28/set) a um recorde de R$3,53/L (108%, 22/out) — supera a subvenção</td>
+        <td>recua a R$1,66/L (82%, 11/nov), com leituras voláteis no fim do mês</td>
+        <td>de R$2,24/L (68%, 01/dez) a R$1,71/L (52%, 30/dez), com pico de R$2,13/L após Ormuz (18/dez)</td>
+      </tr>
+      <tr>
+        <td><strong>Fato de maior peso</strong></td>
+        <td>Lula reeleito (25/out) e circuit breaker histórico na B3 (26/out)</td>
+        <td>Câmara aprova PLP 299 (24/nov); Trabuco na Fazenda derruba dólar e sobe Ibovespa 6,07% (26/nov)</td>
+        <td>Fed sobe juros e Copom mantém Selic na Super Quarta (09/dez); STF corta jornada para 42h (16/dez); ataques em Ormuz (17/dez)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- VERIMO SEGUROS -->
+  <div class="verimo">
+    <div class="verimo-kicker">Benefício do Clube</div>
+    <div class="verimo-title">Seguros Verimo — Economia média de 25%</div>
+    <p>Acesso a <strong>todas as seguradoras</strong> via plataforma Verimo (Ramsés é franqueado). Cotação comparativa para qualquer apólice — pessoal, do posto, da família, dos funcionários.</p>
+    <p class="ramos">Auto · Patrimonial · Vida · Frota · RC Ambiental · RC Geral · Lucros Cessantes · Saúde &amp; Odonto · Vida em Grupo</p>
+    <span class="savings">25% de economia média</span>
+    <p>Apólice vencendo? Envie para análise:</p>
+    <a href="https://wa.me/5565992657008" class="cta">(65) 99265-7008</a>
+  </div>
+
+  <!-- LUMEN POSTO CLUB -->
+  <div class="cta-club">
+    <div class="kicker">Lumen Posto Club</div>
+    <div class="title">Inteligência semanal pro revendedor de combustíveis</div>
+    <div class="sub">Newsletter semanal, painel diário de cotações, comunidade de revendedores e as análises do Ramsés sobre o mercado de combustíveis no Brasil.</div>
+    <div class="links">
+      <div class="link-row">
+        <span class="lbl">Site</span>
+        <a href="https://lumenpostoclub.com.br" class="val">lumenpostoclub.com.br</a>
+      </div>
+      <div class="link-row">
+        <span class="lbl">Instagram</span>
+        <a href="https://instagram.com/eusouramses" class="val">@eusouramses</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRÓXIMO PERÍODO -->
+  <div class="section-header">O Que Vem no Próximo Período</div>
+  <div class="resumo30">
+    <div class="resumo30-titulo">Agenda do 1º trimestre de 2027, com fonte</div>
+    <ul>
+      <li><strong>Sexta (1º/jan):</strong> feriado nacional, sem pregão na B3 nem nos mercados de petróleo; vence, sem definição localizada, a alíquota zero de PIS/Cofins e a subvenção de R$0,428/L ao etanol hidratado — Painel diário Lumen (30/dez).</li>
+      <li><strong>A partir de sexta (1º/jan):</strong> desoneração federal da gasolina deve cair de R$0,89/L para R$0,79/L, por decreto aguardado e ainda não publicado até 31/dez — Painel diário Lumen (30/dez), citando reportagens de 29/dez.</li>
+      <li><strong>Segunda (4/jan):</strong> B3 e câmbio reabrem após o feriado; sai novo Boletim Focus (o vigente até aqui é de 09/dez) — Painel diário Lumen (31/dez).</li>
+      <li><strong>Terça (12/jan):</strong> IBGE divulga o IPCA fechado de dezembro — Painel diário Lumen (30/dez).</li>
+      <li><strong>Terça e quarta (26-27/jan):</strong> Copom se reúne pela primeira vez em 2027, com a Selic ainda em 13,75% — Banco Central/Copom.</li>
+      <li><strong>Domingo (31/jan):</strong> encerra a consulta pública da ANP (aberta em 17/dez) sobre condicionar o direito de operar à adesão ao programa de monitoramento de qualidade — ANP.</li>
+      <li><strong>Segunda (1º/fev):</strong> ICMS da gasolina sobe de R$1,57/L para R$1,64/L (+4,5%), decisão já fechada no Confaz — Painel diário Lumen (30/dez).</li>
+    </ul>
+  </div>
+
+  <!-- COLOFON -->
+  <div class="colofon">
+    <div class="brand">Lumen Posto Club</div>
+    <div class="tagline">Inteligência trimestral para o revendedor de combustíveis</div>
+    <div class="fontes">
+      <strong>Fontes consultadas nesta edição</strong>
+      ANP — série oficial semanal "semanal-brasil-desde-2013" (gasolina C, etanol hidratado, diesel S-10 e diesel S-500, semanas de 28/set a 27/dez/2026); CEPEA/ESALQ — etanol hidratado e anidro SP (leituras de 02/out, 05-09/out e 28-30/dez); Abicom — defasagem e subvenção do diesel e da gasolina (leituras de 28/set, 22/out, 11/nov, 01/dez a 30/dez); Banco Central/Copom — decisões de 04/nov e 09/dez (Selic) e próxima reunião de 26-27/jan/2027; Federal Reserve/FOMC — decisões de 28/out e 09/dez (Fed Funds); Banco Central/Boletim Focus — edições de 28-30/set e 09/dez; IBGE — IPCA-15 de setembro e IPCA 12 meses (ref. nov/2026); TSE — resultado do 2º turno (25/out); B3 — circuit breaker de 26/out; TradingEconomics/InfoMoney/CNN Brasil — Brent, WTI, dólar, euro, DXY, Ibovespa, S&amp;P 500, Nasdaq e Dow Jones (02/out, 09/out, 16/out, 22/out e painel diário Lumen de nov-dez); Congresso Nacional — Lei Complementar 239/2026 (sanção de 24/11); Confaz — PMPF do ICMS em vigor desde 1º/out, Ato Cotepe/PMPF nº 31/2026 (vigência 1º/dez) e reajuste do ICMS da gasolina para 1º/fev/2027; Petrobras — fato relevante de 22/dez sobre prazo da política de preços de 2026; STF — manutenção da escala 5x2 e jornada de 42h a partir de 16/dez; Senacon/ANP — Operação Carga Pesada, MP 1.393/2026 (multa a R$500 milhões) e balanço de fiscalização de 2026; Painel diário Lumen Posto Club — fechamentos e painéis de novembro e dezembro/2026; edições semanais 40 a 48 e 50 a 52 e a edição mensal de dezembro/2026 do próprio Posto em Dia, usadas como registro datado de manchetes e indicadores do trimestre.
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
